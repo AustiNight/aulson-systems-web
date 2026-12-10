@@ -1,741 +1,477 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aulson Systems</title>
-  <!-- Aulson Systems · aulson.pro -->
-  <meta name="description" content="Aulson Systems. A technology company building software at the intersection of AI, automation, and intelligent systems. Based in Dallas, TX." />
-  <link rel="canonical" href="https://aulson.pro" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jonathan Aulson · Management consultant and app builder</title>
+  <meta name="description" content="Jonathan Aulson: management consultant with 15+ years in business analysis, software implementation and client engagement. Power Platform, Azure and AI. Open to project work and director or VP roles." />
+  <link rel="canonical" href="https://aulson.pro/" />
+  <meta name="theme-color" content="#faf6ee" />
+  <meta name="color-scheme" content="light" />
+
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Aulson Systems" />
-  <meta property="og:description" content="A technology company building software at the intersection of AI, automation, and intelligent systems." />
-  <meta property="og:url" content="https://aulson.pro" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="aulson.pro" />
+  <meta property="og:url" content="https://aulson.pro/" />
+  <meta property="og:title" content="Jonathan Aulson · Management consultant and app builder" />
+  <meta property="og:description" content="15+ years turning messy, business-critical operations into working software. Open to project work and director or VP roles." />
+  <meta property="og:image" content="https://aulson.pro/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Jonathan Aulson. I fix the messy, business-critical stuff. Then I build games for fun." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Jonathan Aulson · Management consultant and app builder" />
+  <meta name="twitter:description" content="15+ years turning messy, business-critical operations into working software. Open to project work and director or VP roles." />
+  <meta name="twitter:image" content="https://aulson.pro/og.png" />
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- GSAP -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            brand: {
-              300: '#86efac',
-              400: '#4ade80',
-              500: '#4ade80',
-              600: '#4ade80',
-              700: '#16a34a',
-            },
-            surface: {
-              900: '#0a0a0f',
-              800: '#111118',
-              700: '#1a1a24',
-              600: '#22222f',
-              500: '#2e2e3e',
-            }
-          }
-        }
-      }
-    }
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Jonathan Aulson","url":"https://aulson.pro/","email":"mailto:jonathan@aulson.pro","jobTitle":"Management Consultant","worksFor":{"@type":"Organization","name":"Allata"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of North Texas"},"address":{"@type":"PostalAddress","addressLocality":"Dallas","addressRegion":"TX","addressCountry":"US"},"sameAs":["https://www.linkedin.com/in/jonaulson/"]}
   </script>
 
   <style>
-    body { background-color: #0a0a0f; }
+    :root {
+      --paper: #faf6ee;
+      --paper-2: #f3ecdf;
+      --card: #fffdf8;
+      --ink: #1f1d1a;
+      --muted: #5b554c;
+      --line: #e4dccd;
+      --green: #1d6a45;
+      --green-dark: #0f3d28;
+      --green-soft: #e3efe6;
+      --sticky: #ffe98a;
+      --marker: rgba(255, 216, 77, .55);
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Charter, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      --radius: 14px;
+      --wrap: 68rem;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 var(--sans); }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--green); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+    a:hover { color: var(--green-dark); text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 4px; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; margin: 0; }
+    h2 { font-size: clamp(1.75rem, 4.5vw, 2.6rem); }
+    h3 { font-size: 1.25rem; }
+    p { margin: 0 0 1rem; }
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.25rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .skip { position: absolute; left: -999px; top: .5rem; background: var(--ink); color: #fff; padding: .6rem 1rem; border-radius: 8px; z-index: 10; }
+    .skip:focus { left: .5rem; }
+    .kicker { font: 600 .78rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--green); margin: 0 0 .9rem; }
+    .lead { font-size: 1.15rem; color: var(--muted); max-width: 40rem; }
+    .mark { background: linear-gradient(transparent 58%, var(--marker) 58%, var(--marker) 92%, transparent 92%); padding: 0 .1em; }
+    section { padding: 4rem 0; }
+    section + section { border-top: 1px solid var(--line); }
 
-    /* Grain overlay */
-    body::after {
-      content: '';
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 9000;
-      opacity: 0.038;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-      background-repeat: repeat;
-      background-size: 200px 200px;
-    }
+    /* Header */
+    .top { position: sticky; top: 0; z-index: 5; background: rgba(250, 246, 238, .92); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 3.75rem; }
+    .brand { display: flex; align-items: center; gap: .6rem; color: var(--ink); text-decoration: none; font-weight: 700; }
+    .brand img { width: 28px; height: 28px; border-radius: 6px; }
+    .nav { display: flex; align-items: center; gap: 1.1rem; font-size: .95rem; }
+    .nav a { color: var(--ink); text-decoration: none; }
+    .nav a:hover { color: var(--green); }
+    .nav a.btn-solid, .nav a.btn-solid:hover { color: #fff; }
+    .nav .hide-sm { display: none; }
+    @media (min-width: 46rem) { .nav .hide-sm { display: inline; } }
 
-    .card-border {
-      border: 1px solid rgba(74, 222, 128, 0.12);
-      background: linear-gradient(135deg, rgba(26,26,36,0.8) 0%, rgba(17,17,24,0.9) 100%);
-      backdrop-filter: blur(8px);
-    }
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .75rem 1.25rem; border-radius: 999px; font-weight: 600; text-decoration: none; border: 2px solid var(--green); transition: transform .15s ease, background .15s ease; }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-solid { background: var(--green); color: #fff; }
+    .btn-solid:hover { background: var(--green-dark); border-color: var(--green-dark); color: #fff; }
+    .btn-ghost { background: transparent; color: var(--green-dark); }
+    .btn-ghost:hover { background: var(--green-soft); color: var(--green-dark); }
+    .btn-sm { min-height: 40px; padding: .45rem 1rem; font-size: .92rem; }
+    .btns { display: flex; flex-wrap: wrap; gap: .75rem; }
 
-    .card-border:hover {
-      border-color: rgba(74, 222, 128, 0.3);
-      transition: border-color 0.2s ease;
-    }
-
-    .glow-dot {
-      width: 6px;
-      height: 6px;
-      background: #4ade80;
-      border-radius: 50%;
-      box-shadow: 0 0 8px #4ade80;
-    }
-
-    .hero-grid {
-      background-image:
-        linear-gradient(rgba(74,222,128,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(74,222,128,0.03) 1px, transparent 1px);
-      background-size: 60px 60px;
-    }
-
-    .nav-blur {
-      backdrop-filter: blur(12px);
-      background: rgba(10,10,15,0.85);
-      border-bottom: 1px solid rgba(74,222,128,0.08);
-    }
-
-    /* Focus section editorial rows */
-    .focus-row {
-      padding: 2.25rem 0;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-      display: grid;
-      grid-template-columns: 72px 1fr;
-      gap: 2rem;
-      align-items: baseline;
-    }
-    .focus-row:last-child { border-bottom: none; }
-    .focus-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      color: #4ade80;
-      letter-spacing: 0.1em;
-      padding-top: 3px;
-    }
-    .focus-quote {
-      font-style: italic;
-      color: #64748b;
-    }
-
-    .stack-pill {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      padding: 2px 8px;
-      border-radius: 4px;
-      background: rgba(74,222,128,0.05);
-      border: 1px solid rgba(74,222,128,0.18);
-      color: #94a3b8;
-      letter-spacing: 0.02em;
-    }
-
-    .solid-initial {
-      color: #4ade80;
-      text-shadow:
-        0 0 12px rgba(74, 222, 128, 0.55),
-        0 0 28px rgba(74, 222, 128, 0.2);
+    /* Hero */
+    .hero { padding: 3.5rem 0 4rem; }
+    .hero-grid { display: grid; gap: 2.5rem; align-items: start; }
+    .hero h1 { font-size: clamp(2.3rem, 7vw, 4.1rem); margin-bottom: 1.25rem; }
+    .hero .lead { margin-bottom: 1.75rem; }
+    .hero .also { margin-top: 1.25rem; font-size: .95rem; color: var(--muted); }
+    .sticky { position: relative; background: var(--sticky); color: #3b3212; padding: 1.4rem 1.3rem 1.2rem; max-width: 19rem; border-radius: 2px; box-shadow: 0 1px 1px rgba(0,0,0,.08), 0 10px 22px -10px rgba(80,60,0,.45); transform: rotate(-2.5deg); transition: transform .25s ease; font-size: 1rem; justify-self: center; }
+    .sticky:hover { transform: rotate(0deg) scale(1.02); }
+    .sticky::before { content: ""; position: absolute; top: -10px; left: 50%; width: 84px; height: 22px; transform: translateX(-50%) rotate(1.5deg); background: rgba(255,255,255,.55); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+    .sticky .label { font: 600 .72rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .55rem; display: block; }
+    .sticky strong { font-family: var(--serif); font-size: 1.45rem; display: block; line-height: 1.15; margin: .15rem 0 .5rem; }
+    .sticky p { margin: 0; }
+    @media (min-width: 52rem) {
+      .hero { padding: 5rem 0 5.5rem; }
+      .hero-grid { grid-template-columns: 1fr 18rem; gap: 3rem; }
+      .sticky { margin-top: 2.5rem; }
     }
 
-    .product-screenshot {
-      min-height: 220px;
-      max-height: 340px;
-      overflow: hidden;
+    /* Case study */
+    .case { display: grid; gap: 2rem; }
+    .case h2 { max-width: 34rem; margin-bottom: 1rem; }
+    .stats { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; margin: 0; padding: 0; list-style: none; }
+    .stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.1rem 1rem; }
+    .stat b { display: block; white-space: nowrap; font: 700 clamp(1.6rem, 5vw, 2.2rem)/1.1 var(--serif); color: var(--green-dark); margin-bottom: .35rem; }
+    .stat > span { font-size: .93rem; color: var(--muted); display: block; line-height: 1.4; }
+    .stat.wide { grid-column: 1 / -1; }
+    .stat .arrow { color: var(--green); padding: 0 .2em; }
+    .tools { font-size: .93rem; color: var(--muted); margin-top: 1rem; }
+    @media (min-width: 52rem) { .case { grid-template-columns: 1fr 1.05fr; gap: 3.5rem; align-items: start; } }
+
+    /* Team story */
+    .team { background: var(--green-dark); color: #f4efe4; border-radius: 22px; padding: 2.25rem 1.5rem; display: grid; gap: 1.5rem; }
+    .team .kicker { color: #9fd4b4; }
+    .team h2 { color: #fff; margin-bottom: 1rem; }
+    .team p { color: #dcd6c9; }
+    .team a { color: #fff; }
+    .team a:hover { color: var(--sticky); }
+    .points { display: flex; align-items: baseline; gap: .6rem; font-family: var(--serif); font-weight: 700; line-height: 1; color: #fff; }
+    .points .from { font-size: clamp(2.6rem, 10vw, 4rem); opacity: .55; }
+    .points .to { font-size: clamp(3.8rem, 16vw, 6.5rem); color: var(--sticky); }
+    .points .arr { font-size: clamp(1.8rem, 6vw, 2.6rem); opacity: .7; }
+    .points-cap { font: 600 .78rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #9fd4b4; margin-top: .6rem; }
+    .team blockquote { margin: 0 0 1rem; font: italic 1.2rem/1.5 var(--serif); color: #fff; }
+    @media (min-width: 52rem) { .team { grid-template-columns: auto 1fr; gap: 3.5rem; padding: 3rem; align-items: center; } }
+
+    /* How I work */
+    .cards { display: grid; gap: 1rem; margin-top: 2rem; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem; }
+    .card h3 { margin-bottom: .5rem; }
+    .card p { color: var(--muted); margin: 0; }
+    @media (min-width: 46rem) { .cards { grid-template-columns: repeat(3, 1fr); } }
+    .toolbox { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; }
+    .toolbox li { font-size: .88rem; background: var(--paper-2); border: 1px solid var(--line); border-radius: 999px; padding: .3rem .75rem; }
+
+    /* Timeline */
+    .timeline { list-style: none; margin: 2rem 0 0; padding: 0; border-left: 2px solid var(--line); }
+    .timeline li { position: relative; padding: 0 0 1.75rem 1.5rem; }
+    .timeline li::before { content: ""; position: absolute; left: -7px; top: .45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--green); }
+    .timeline li.now::before { background: var(--green); }
+    .timeline .when { font: 600 .8rem/1.3 var(--mono); color: var(--green); letter-spacing: .03em; }
+    .timeline .role { font-weight: 700; font-size: 1.08rem; margin: .15rem 0 .2rem; }
+    .timeline .org { font-weight: 400; color: var(--muted); }
+    .timeline p { color: var(--muted); font-size: .97rem; margin: 0; max-width: 42rem; }
+    .chatbot { background: var(--sticky); padding: 0 .3em; border-radius: 3px; color: #3b3212; white-space: nowrap; }
+    @media (min-width: 46rem) {
+      .timeline { border-left: 0; }
+      .timeline li { display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem; padding: 0; }
+      .timeline li > div { border-left: 2px solid var(--line); padding: 0 0 1.75rem 1.6rem; }
+      .timeline li::before { left: calc(12.5rem - 5px); }
+      .timeline .when { text-align: right; padding-top: .2rem; }
     }
-    .product-screenshot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top;
-      min-height: 220px;
-      display: block;
-    }
+
+    /* Quotes */
+    .quotes { display: grid; gap: 1rem; margin-top: 2rem; }
+    .quote { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .quote blockquote { margin: 0 0 1.25rem; font: 1.08rem/1.55 var(--serif); }
+    .quote blockquote::before { content: "\201C"; display: block; font-size: 3rem; line-height: .6; color: var(--green); margin-bottom: .4rem; }
+    .quote figcaption { font-size: .92rem; color: var(--muted); }
+    .quote figcaption b { color: var(--ink); display: block; }
+    @media (min-width: 52rem) { .quotes { grid-template-columns: repeat(3, 1fr); } }
+
+    /* Apps */
+    .apps { display: grid; gap: 1.1rem; margin-top: 2rem; }
+    .app { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: var(--ink); transition: transform .18s ease, box-shadow .18s ease; }
+    .app:hover { transform: translateY(-3px) rotate(-.4deg); box-shadow: 0 14px 28px -16px rgba(31, 29, 26, .45); color: var(--ink); }
+    .app img { aspect-ratio: 16 / 10; width: 100%; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); background: var(--paper-2); }
+    .app .body { padding: 1rem 1.1rem 1.15rem; }
+    .app h3 { font-size: 1.15rem; display: flex; justify-content: space-between; gap: .5rem; align-items: baseline; }
+    .app .tag { font: 600 .7rem/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--green); background: var(--green-soft); padding: .3rem .5rem; border-radius: 999px; white-space: nowrap; }
+    .app p { color: var(--muted); font-size: .95rem; margin: .45rem 0 0; }
+    .app .go { margin-top: .6rem; font-size: .9rem; font-weight: 600; color: var(--green); }
+    @media (min-width: 40rem) { .apps { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 60rem) { .apps { grid-template-columns: repeat(3, 1fr); } }
+    .factory { margin-top: 2rem; display: grid; gap: 1.25rem; background: var(--paper-2); border: 1px dashed #cdbfa6; border-radius: var(--radius); padding: 1.5rem; align-items: center; }
+    .factory img { border-radius: 10px; border: 1px solid var(--line); }
+    .factory p:last-child { margin-bottom: 0; }
+    .factory .big { font: 700 1.3rem/1.35 var(--serif); }
+    @media (min-width: 52rem) { .factory { grid-template-columns: 1.4fr 1fr; padding: 2rem; gap: 2rem; } }
+    .more { margin-top: 1.5rem; }
+
+    /* Contact */
+    .contact-grid { display: grid; gap: 1rem; margin-top: 2rem; }
+    .contact-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem; display: flex; flex-direction: column; align-items: flex-start; }
+    .contact-card p { color: var(--muted); flex: 1; }
+    .contact-card h3 { font-size: 1.45rem; margin-bottom: .6rem; }
+    @media (min-width: 46rem) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+    .direct { margin-top: 1.75rem; font-size: 1.05rem; }
+    .direct a { font-weight: 600; }
+
+    footer { border-top: 1px solid var(--line); padding: 2rem 0 2.5rem; font-size: .92rem; color: var(--muted); }
+    footer .wrap { display: grid; gap: .5rem; }
+    footer p { margin: 0; }
   </style>
 </head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-<body class="font-sans text-slate-300 antialiased">
-
-  <!-- NAV -->
-  <nav class="nav-blur fixed top-0 left-0 right-0 z-50">
-    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center">
-        <img src="/assets/aulson-systems-logo-3b-grid.svg" alt="Aulson Systems" class="h-16 w-auto" />
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Jonathan Aulson, back to top">
+        <img src="/favicon.svg" alt="" width="28" height="28" />
+        <span>Jonathan Aulson</span>
       </a>
-      <div class="flex items-center gap-6">
-        <div class="hidden sm:flex items-center gap-8 text-sm text-slate-400">
-          <a href="#about" class="hover:text-white transition-colors">About</a>
-          <a href="#focus" class="hover:text-white transition-colors">Principles</a>
-          <a href="#perspective" class="hover:text-white transition-colors">Perspective</a>
-          <a href="#contact" class="ml-2 px-4 py-1.5 rounded-md text-sm font-semibold transition-opacity hover:opacity-80"
-             style="background:#4ade80;color:#0a0a0f;">Contact</a>
-        </div>
-        <!-- Moon phase -->
-        <div class="flex items-center gap-2 pl-5 border-l border-slate-800">
-          <canvas id="moonCanvas" width="18" height="18" title="Current moon phase"></canvas>
-          <span id="moonPhase" class="font-mono text-xs text-slate-600"></span>
-        </div>
-      </div>
+      <nav class="nav" aria-label="Main">
+        <a class="hide-sm" href="#work">Work</a>
+        <a class="hide-sm" href="#career">Career</a>
+        <a class="hide-sm" href="#built">Built for fun</a>
+        <a class="btn btn-solid btn-sm" href="#contact">Get in touch</a>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <!-- HERO -->
-  <section class="hero-grid relative min-h-screen flex items-center pt-16">
-    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-      <div class="w-[700px] h-[700px] rounded-full"
-           style="background: radial-gradient(circle, rgba(74,222,128,0.05) 0%, transparent 65%);"></div>
-    </div>
-
-    <div class="relative max-w-6xl mx-auto px-6 py-24 md:py-32">
-      <div class="max-w-4xl">
-
-        <div id="hero-badge" class="inline-flex items-center gap-2 text-xs font-mono text-brand-400 tracking-widest uppercase mb-8 px-3 py-1.5 rounded-full"
-             style="border:1px solid rgba(74,222,128,0.2);background:rgba(74,222,128,0.04);">
-          <span class="glow-dot" style="width:5px;height:5px;"></span>
-          Dallas, TX · Software & Intelligent Systems
-        </div>
-
-        <h1 id="hero-h1" class="font-bold text-white leading-[1.05] tracking-tight mb-7"
-            style="font-size:clamp(3.8rem,8vw,6.8rem);letter-spacing:-0.03em;">
-          The software&rsquo;s<br />the easy part.
-        </h1>
-
-        <p id="hero-sub" class="text-lg md:text-xl text-slate-400 leading-relaxed max-w-lg">
-          Aulson Systems builds software at the intersection of AI and real-world utility. Based in Dallas.
-        </p>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about" class="py-24 md:py-32 border-t border-slate-800/60">
-    <div class="max-w-6xl mx-auto px-6">
-
-      <!-- Bio -->
-      <div id="about-content" class="grid md:grid-cols-2 gap-16 items-start mb-24">
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
         <div>
-          <p class="font-mono text-brand-400 text-sm tracking-widest uppercase mb-3">About</p>
-          <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Insatiable curiosity is our North Star.</h2>
-          <div class="space-y-4 text-slate-400 leading-relaxed">
-            <p>Jonathan Aulson is a technologist and management professional based in Dallas, TX. He has spent years delivering technology solutions inside complex organizations.</p>
-            <p>His personal focus is applied AI. Specifically: the knowledge systems that make AI reliable. How information gets structured, retrieved, and delivered to models at the right moment. That problem has teeth.</p>
-            <p>Aulson Systems is where those projects live.</p>
+          <p class="kicker">Management consultant · Dallas, TX</p>
+          <h1>I fix the messy, business&#8209;critical stuff. Then I <span class="mark">build games for fun</span>.</h1>
+          <p class="lead">I'm Jonathan Aulson. I've spent 15+ years in business analysis, software implementation and client engagement. These days that mostly means Microsoft Power Platform, Azure and AI. On the side I ship small apps: a pool game, kitchen tools, and a slot machine that only pays in pretend credits.</p>
+          <div class="btns">
+            <a class="btn btn-solid" href="mailto:jonathan@aulson.pro?subject=Project%20inquiry">Hire me for a project</a>
+            <a class="btn btn-ghost" href="mailto:jonathan@aulson.pro?subject=Leadership%20role">Talk about a leadership role</a>
           </div>
-          <div class="mt-8">
-            <a href="https://www.linkedin.com/in/jonaulson/" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-2 text-sm text-brand-400 hover:text-brand-300 transition-colors">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-              </svg>
-              linkedin.com/in/jonaulson
-            </a>
-          </div>
+          <p class="also">Or find me on <a href="https://www.linkedin.com/in/jonaulson/" rel="me noopener">LinkedIn</a>.</p>
         </div>
-        <div class="space-y-4 pt-1">
-          <div class="card-border rounded-xl p-6">
-            <div class="text-xs font-mono text-slate-500 tracking-widest uppercase mb-2">Based In</div>
-            <div class="text-white font-semibold">Dallas, Texas</div>
+        <aside class="sticky" aria-label="A fun fact">
+          <span class="label">Real job title, 2018</span>
+          <strong>Part-time Chat Bot</strong>
+          <p>Ask me about it.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap case">
+        <div>
+          <p class="kicker">The project I point to first</p>
+          <h2>A $1 billion billing operation, off Excel in six months</h2>
+          <p>A billing operation behind $1 billion in annual revenue ran on a precarious web of Excel files. I led its move to a cloud-based system built on Microsoft Power Platform and Azure. It took six months.</p>
+          <p>The point wasn't the tech. It was fewer people chasing spreadsheets, and one place to look when someone asks what a contract says.</p>
+        </div>
+        <ul class="stats" aria-label="Results">
+          <li class="stat"><b>7 <span class="arrow" aria-hidden="true">→</span><span class="sr-only">down to</span> 2</b><span>FTEs needed to run billing</span></li>
+          <li class="stat"><b>8 <span class="arrow" aria-hidden="true">→</span><span class="sr-only">down to</span> 1</b><span>partial-FTE approvers</span></li>
+          <li class="stat"><b>~480k</b><span>saved every year</span></li>
+          <li class="stat"><b>&gt;85%</b><span>less time to onboard a new customer</span></li>
+          <li class="stat wide"><b>1</b><span>single source of truth for contracts and financial data</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="team-h">
+      <div class="wrap">
+        <div class="team">
+          <div>
+            <div class="points" aria-hidden="true"><span class="from">21</span><span class="arr">→</span><span class="to">84</span></div>
+            <p class="points-cap">story points per sprint</p>
           </div>
-          <div class="card-border rounded-xl p-6">
-            <div class="text-xs font-mono text-slate-500 tracking-widest uppercase mb-2">Focus</div>
-            <div class="text-white font-semibold">AI systems · Micro-SaaS · Automation</div>
+          <div>
+            <p class="kicker">Leading a team</p>
+            <h2 id="team-h">Same three engineers. Four times the output.</h2>
+            <blockquote>“My three-engineer team went from 21 to 84 story points a sprint this year, same people.”</blockquote>
+            <p>That number convinced me we've been hiring software teams wrong. I wrote about why, and what the new shape of the work looks like, in <i>The Bottleneck Moved</i>.</p>
+            <p><a href="https://www.linkedin.com/in/jonaulson/" rel="noopener">Read it on my LinkedIn →</a></p>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Portfolio -->
-      <div id="products-head" class="mb-10 border-t border-slate-800/60 pt-16">
-        <p class="font-mono text-brand-400 text-sm tracking-widest uppercase mb-3">Portfolio</p>
-        <h2 class="text-3xl md:text-4xl font-bold text-white">A few recent projects.</h2>
-      </div>
-
-      <div class="space-y-5" id="products-list"></div>
-    </div>
-  </section>
-
-  <!-- FOCUS -->
-  <section id="focus" class="py-24 md:py-32 max-w-6xl mx-auto px-6">
-
-    <div id="focus-head" class="mb-14">
-      <p class="font-mono text-brand-400 text-sm tracking-widest uppercase mb-3">Principles</p>
-      <h2 class="text-3xl md:text-4xl font-bold text-white">The classics never go out of style.</h2>
-    </div>
-
-    <div id="focus-rows">
-      <div class="focus-row">
-        <div class="focus-num">01</div>
-        <div>
-          <h3 class="text-white font-semibold text-lg mb-2"><span class="solid-initial">S</span>ingle Responsibility</h3>
-          <p class="text-slate-400 text-sm leading-relaxed">
-            An AI agent that tries to do everything knows nothing deeply. Scope its context, define its purpose, and it becomes reliable. Expand it, and you get expensive confusion.
-          </p>
-        </div>
-      </div>
-
-      <div class="focus-row">
-        <div class="focus-num">02</div>
-        <div>
-          <h3 class="text-white font-semibold text-lg mb-2"><span class="solid-initial">O</span>pen/Closed</h3>
-          <p class="text-slate-400 text-sm leading-relaxed">
-            Good AI architecture accepts new capabilities without rewiring what already works. Build in layers. The foundation should never know what gets stacked on top.
-          </p>
-        </div>
-      </div>
-
-      <div class="focus-row">
-        <div class="focus-num">03</div>
-        <div>
-          <h3 class="text-white font-semibold text-lg mb-2"><span class="solid-initial">L</span>iskov Substitution</h3>
-          <p class="text-slate-400 text-sm leading-relaxed">
-            If your system breaks when you swap the model, you built a dependency, not a system. The model is a component, replaceable. Your architecture is the product.
-          </p>
-        </div>
-      </div>
-
-      <div class="focus-row">
-        <div class="focus-num">04</div>
-        <div>
-          <h3 class="text-white font-semibold text-lg mb-2"><span class="solid-initial">I</span>nterface Segregation</h3>
-          <p class="text-slate-400 text-sm leading-relaxed">
-            Bloated context is not thorough, it is expensive noise. A model given only what it needs outperforms one drowning in irrelevance. Precision beats volume.
-          </p>
-        </div>
-      </div>
-
-      <div class="focus-row">
-        <div class="focus-num">05</div>
-        <div>
-          <h3 class="text-white font-semibold text-lg mb-2"><span class="solid-initial">D</span>ependency Inversion</h3>
-          <p class="text-slate-400 text-sm leading-relaxed">
-            Most AI systems put the model in charge. The model should be a worker, not a manager. Build the logic in the architecture. Let the model execute it.
-          </p>
-        </div>
-      </div>
-    </div>
-
-  </section>
-
-  <!-- PERSPECTIVE -->
-  <section id="perspective" class="py-24 md:py-32 border-t border-slate-800/60">
-    <div class="max-w-6xl mx-auto px-6">
-
-      <div id="perspective-head" class="mb-16">
-        <p class="font-mono text-brand-400 text-sm tracking-widest uppercase mb-3">Perspective</p>
-        <h2 class="text-3xl md:text-4xl font-bold text-white max-w-xl">Hard-won beliefs. The ones that hold up.</h2>
-      </div>
-
-      <div class="max-w-2xl">
-        <div id="perspective-card" class="card-border rounded-xl p-8 font-mono text-sm">
-          <div class="text-slate-500 mb-4 text-xs tracking-widest uppercase">Beliefs</div>
-          <div class="space-y-3">
-            <div class="flex items-start gap-3">
-              <span class="text-brand-400 shrink-0">→</span>
-              <span class="text-slate-300">The right tool for the wrong problem is still the wrong answer. Understand the problem first.</span>
-            </div>
-            <div class="flex items-start gap-3">
-              <span class="text-brand-400 shrink-0">→</span>
-              <span class="text-slate-300">AI systems are only as good as the context they operate in. Not a detail. Not an afterthought.</span>
-            </div>
-            <div class="flex items-start gap-3">
-              <span class="text-brand-400 shrink-0">→</span>
-              <span class="text-slate-300">Working software teaches things that no spec ever will. Foster a bias towards action.</span>
-            </div>
-            <div class="flex items-start gap-3">
-              <span class="text-brand-400 shrink-0">→</span>
-              <span class="text-slate-300">Documentation, development, and testing are not three separate processes, they're a single loop.</span>
-            </div>
-            <div class="flex items-start gap-3">
-              <span class="text-brand-400 shrink-0">→</span>
-              <span class="text-slate-300">Any data-based SDLC task can be automated with the correct LLM, harness framework, and context at the moment it begins.</span>
-            </div>
-            <div class="flex items-start gap-3">
-              <span class="text-brand-400 shrink-0">→</span>
-              <span class="text-slate-300">If you can't name something clearly, you haven't understood it yet.</span>
-            </div>
-            <div class="flex items-start gap-3">
-              <span class="text-brand-400 shrink-0">→</span>
-              <span class="text-slate-300">Every abstraction is a bet. Make that bet consciously.</span>
-            </div>
-            <div class="flex items-start gap-3">
-              <span class="text-brand-400 shrink-0">→</span>
-              <span class="text-slate-300">How you model data is how you model reality. Get that wrong and everything fights you.</span>
-            </div>
+    <section aria-labelledby="how-h">
+      <div class="wrap">
+        <p class="kicker">How I work</p>
+        <h2 id="how-h">What I bring to a project</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>I prototype in the room</h3>
+            <p>I build interactive mockups with AI tools live, during stakeholder meetings. Weeks of back-and-forth turn into same-day decisions.</p>
+          </div>
+          <div class="card">
+            <h3>I take the at-risk project</h3>
+            <p>Naehas hired me into an at-risk rollout of a bespoke content delivery network for its largest revenue client. It landed on time and under budget.</p>
+          </div>
+          <div class="card">
+            <h3>I translate</h3>
+            <p>I turn technical ideas into stories the business cares about, in a meeting or in writing, so the people funding the work stay invested.</p>
           </div>
         </div>
+        <ul class="toolbox" aria-label="Tools I use">
+          <li>Power Platform: Dataverse, Power Automate, Power BI</li>
+          <li>Azure Functions</li>
+          <li>Azure Static Web Apps</li>
+          <li>Azure Container Apps</li>
+          <li>Azure Blob Storage</li>
+          <li>Azure Logic Apps</li>
+          <li>AI prototyping and copilots</li>
+          <li>On-prem to cloud integration</li>
+        </ul>
       </div>
+    </section>
 
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="py-24 md:py-32 border-t border-slate-800/60">
-    <div class="max-w-6xl mx-auto px-6">
-
-      <div class="max-w-2xl mx-auto text-center">
-        <p class="font-mono text-brand-400 text-sm tracking-widest uppercase mb-3">Contact</p>
-        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Get in touch</h2>
-        <p class="text-slate-400 mb-10">Questions about a project or product. Reach out.</p>
-
-        <div id="contact-card" class="card-border rounded-xl p-8 text-left space-y-5">
-
-          <div class="flex items-center gap-4">
-            <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
-                 style="background:rgba(74,222,128,0.06);border:1px solid rgba(74,222,128,0.15);">
-              <svg class="w-4 h-4 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
-              </svg>
-            </div>
+    <section id="career" aria-labelledby="career-h">
+      <div class="wrap">
+        <p class="kicker">Career</p>
+        <h2 id="career-h">Where I've been</h2>
+        <ol class="timeline">
+          <li class="now">
+            <span class="when">2022 – now</span>
             <div>
-              <div class="text-xs text-slate-500 uppercase tracking-wider font-mono mb-0.5">Email</div>
-              <a href="mailto:jonathan@aulson.pro" class="text-white hover:text-brand-300 transition-colors font-medium">jonathan@aulson.pro</a>
+              <p class="role">Management Consultant <span class="org">· Allata, Dallas</span></p>
+              <p>Delivering strategic project solutions for Allata's clients.</p>
             </div>
-          </div>
-
-          <div class="flex items-center gap-4">
-            <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
-                 style="background:rgba(74,222,128,0.06);border:1px solid rgba(74,222,128,0.15);">
-              <svg class="w-4 h-4 text-brand-400" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-              </svg>
-            </div>
+          </li>
+          <li>
+            <span class="when">2021 – 2022</span>
             <div>
-              <div class="text-xs text-slate-500 uppercase tracking-wider font-mono mb-0.5">LinkedIn</div>
-              <a href="https://www.linkedin.com/in/jonaulson/" target="_blank" rel="noopener noreferrer" class="text-white hover:text-brand-300 transition-colors font-medium">linkedin.com/in/jonaulson</a>
+              <p class="role">Engagement Manager <span class="org">· Naehas</span></p>
+              <p>Marketing tech for the heavily regulated banking industry. Led projects for top-tier enterprise clients as engagement manager and solution engineer, and built a Monday.com and TeamWork proof of concept for project, budget and resource planning across the company.</p>
             </div>
-          </div>
-
-          <div class="flex items-center gap-4">
-            <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
-                 style="background:rgba(74,222,128,0.06);border:1px solid rgba(74,222,128,0.15);">
-              <svg class="w-4 h-4 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-              </svg>
-            </div>
+          </li>
+          <li>
+            <span class="when">2020 – 2021</span>
             <div>
-              <div class="text-xs text-slate-500 uppercase tracking-wider font-mono mb-0.5">Location</div>
-              <span class="text-white font-medium">Dallas, Texas</span>
+              <p class="role">Implementations <span class="org">· Quik!</span></p>
             </div>
-          </div>
+          </li>
+          <li>
+            <span class="when">2018 – 2020</span>
+            <div>
+              <p class="role">Success Consultant / Technical Project Manager <span class="org">· TalentGuard, Austin</span></p>
+              <p>A 25–50 person HR software company on Azure and .NET. I started in 2018 as Customer Advocate, Engagement Specialist and, officially, <span class="chatbot">Part-time Chat Bot</span>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2014 – 2018</span>
+            <div>
+              <p class="role">Partner <span class="org">· Aulson Enterprises, Dallas–Fort Worth</span></p>
+              <p>Our family business. I managed the purchase, renovation, operation and sale of residential properties in Plano, Dallas and Waxahachie, with three permanent employees plus part-timers.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">Around 2012</span>
+            <div>
+              <p class="role">Process and project management leadership <span class="org">· RAPP</span></p>
+            </div>
+          </li>
+          <li>
+            <span class="when">Around 2009 – 2010</span>
+            <div>
+              <p class="role">Manager <span class="org">· HRsmart</span></p>
+              <p>Managed large, intricate projects for key customers.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2000 – 2004</span>
+            <div>
+              <p class="role">University of North Texas</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
 
+    <section aria-labelledby="quotes-h">
+      <div class="wrap">
+        <p class="kicker">In other people's words</p>
+        <h2 id="quotes-h">What people I've worked with say</h2>
+        <div class="quotes">
+          <figure class="quote">
+            <blockquote>Jonathan is an exceptional leader and mentor who has been instrumental in guiding my career path over the past two years. He is a manager who recognizes the full potential of his employees and empowers them to become leaders in their areas of expertise.</blockquote>
+            <figcaption><b>Monica Fannon, MBA</b>Sr Principal, Technical Product Management · reported to me directly · 2014</figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>Jonathan was at the heart of RAPP's process and project management teams … I highly recommend him to anyone looking for a leader with a diverse technology skill-set along with the ability to apply that skill-set effectively through a team.</blockquote>
+            <figcaption><b>Pep Carrera</b>CEO · managed me directly · 2012</figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>… one of the most trustworthy guys I have ever worked with. He is a critical thinker and very process driven. … His patience dealing with difficult people is admirable. I would pick him for my team in a heart beat.</blockquote>
+            <figcaption><b>Mike Cheves</b>CEO, Hurricane Group · worked on the same team · 2012</figcaption>
+          </figure>
         </div>
+        <p class="more"><a href="https://www.linkedin.com/in/jonaulson/" rel="noopener">More recommendations on LinkedIn →</a></p>
       </div>
+    </section>
 
-    </div>
-  </section>
+    <section id="built" aria-labelledby="built-h">
+      <div class="wrap">
+        <p class="kicker">After hours</p>
+        <h2 id="built-h">Things I've built for fun</h2>
+        <p class="lead">Aulson Systems is my one-person studio, where the side projects live. Everything below is live and free to try. No sign-up.</p>
+        <div class="apps">
+          <a class="app" href="https://feltspin.crushinggames.com/" rel="noopener">
+            <img src="/assets/apps/feltspin.webp" alt="Felt & Spin: an 8-ball pool table, racked and ready to break" width="720" height="450" loading="lazy" decoding="async" />
+            <div class="body"><h3>Felt &amp; Spin <span class="tag">Game</span></h3><p>Pool and snooker against the AI, trick shots and a cue locker.</p><p class="go">Play →</p></div>
+          </a>
+          <a class="app" href="https://words.crushinggames.com/" rel="noopener">
+            <img src="/assets/apps/wordcrush.webp" alt="WordCrush title screen with endless, level and two-player modes" width="720" height="450" loading="lazy" decoding="async" />
+            <div class="body"><h3>WordCrush <span class="tag">Game</span></h3><p>Timed word puzzle with obstacle levels and two-player mode.</p><p class="go">Play →</p></div>
+          </a>
+          <a class="app" href="https://gilded-highlife.auto-apps.com/" rel="noopener">
+            <img src="/assets/apps/gilded.webp" alt="Gilded Highlife: art-deco slot reels with a gold Spin button" width="720" height="450" loading="lazy" decoding="async" />
+            <div class="body"><h3>Gilded Highlife <span class="tag">Game</span></h3><p>Art-deco slots game. Pretend credits only, so the house can't win.</p><p class="go">Spin →</p></div>
+          </a>
+          <a class="app" href="https://austinight.github.io/clipboard-chef/" rel="noopener">
+            <img src="/assets/apps/clipboard-chef.webp" alt="Clipboard Chef menu planner with menu items and ingredients" width="720" height="450" loading="lazy" decoding="async" />
+            <div class="body"><h3>Clipboard Chef <span class="tag">Kitchen</span></h3><p>Menu planner, ingredient converter and prep/par lists in one app.</p><p class="go">Open →</p></div>
+          </a>
+          <a class="app" href="https://mdashapp.com/" rel="noopener">
+            <img src="/assets/apps/mdash.webp" alt="MDash drop zone for converting documents to Markdown" width="720" height="450" loading="lazy" decoding="async" />
+            <div class="body"><h3>MDash <span class="tag">Tool</span></h3><p>Turn DOCX, PDF, XLSX, HTML, CSV or RTF into clean Markdown, all in the browser.</p><p class="go">Open →</p></div>
+          </a>
+          <a class="app" href="https://austinight.github.io/tibco-viewer/" rel="noopener">
+            <img src="/assets/apps/tibco.webp" alt="TIBCO .bwp Analyzer with upload area, stats and workflow diagram controls" width="720" height="450" loading="lazy" decoding="async" />
+            <div class="body"><h3>TIBCO .bwp Analyzer <span class="tag">Tool</span></h3><p>Upload a TIBCO BusinessWorks .bwp file to map its workflow and export docs.</p><p class="go">Open →</p></div>
+          </a>
+        </div>
 
-  <!-- FOOTER -->
-  <footer class="border-t border-slate-800/60 py-8">
-    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600">
-      <div class="flex items-center gap-2">
-        <div class="glow-dot" style="width:5px;height:5px;opacity:0.5;"></div>
-        <span>Aulson Systems</span>
+        <div class="factory">
+          <div>
+            <p class="kicker">One more</p>
+            <p class="big">I gave my AI build pipeline one line: “a single-page tip and bill-split calculator, mobile-first.” About 8 minutes later, Split the Tab was live with its tests passing. The coding agent's bill: $0.39.</p>
+            <p><a href="https://single-page-tip-3d2bc4.auto-apps.com/" rel="noopener">Try Split the Tab →</a></p>
+          </div>
+          <img src="/assets/apps/tip.webp" alt="Split the Tab: bill amount, tip percentage buttons and number of people" width="720" height="450" loading="lazy" decoding="async" />
+        </div>
+
+        <p class="more">Want the whole collection? They're spinning around in a 3D ball on my <a href="https://app-carousel.jonathan-aulson.workers.dev/" rel="noopener">App Carousel →</a></p>
       </div>
-      <span>© 2026 Aulson Systems · Dallas, TX · <a href="https://aulson.pro" class="hover:text-slate-400 transition-colors">aulson.pro</a></span>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-h">
+      <div class="wrap">
+        <p class="kicker">Get in touch</p>
+        <h2 id="contact-h">Let's talk</h2>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Have a project?</h3>
+            <p>Power Platform and Azure builds, AI prototypes, integrations, or a project that's slipping and needs someone to own it. Tell me what's broken and when it needs to work.</p>
+            <a class="btn btn-solid" href="mailto:jonathan@aulson.pro?subject=Project%20inquiry">Hire me for a project</a>
+          </div>
+          <div class="contact-card">
+            <h3>Hiring a director or VP?</h3>
+            <p>I've led teams and managed people, run a family business with three permanent employees, and led projects for top-tier enterprise clients. I'd like to hear about your team.</p>
+            <a class="btn btn-ghost" href="mailto:jonathan@aulson.pro?subject=Leadership%20role">Talk about a leadership role</a>
+          </div>
+        </div>
+        <p class="direct">Or write to me directly at <a href="mailto:jonathan@aulson.pro">jonathan@aulson.pro</a>, or connect on <a href="https://www.linkedin.com/in/jonaulson/" rel="me noopener">LinkedIn</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2026 Jonathan Aulson · Aulson Systems · Dallas, TX</p>
+      <p>No cookies, no trackers, no framework. One sticky note.</p>
     </div>
   </footer>
-
-  <script>
-    // ── Project pool ───────────────────────────────────────────────
-    const ALL_PROJECTS = [
-      {
-        id: 'eggs',
-        name: 'E.G.G.S.',
-        status: 'Live',
-        screenshot: '/assets/screenshots/eggs.jpeg',
-        description: 'AI grocery planning for private event chefs. Enter a menu and headcount; receive a multi-store shopping plan with real Kroger SKU prices, cost estimates per event, and a three-tier confidence model on every line item.',
-        stack: ['React + Vite', 'Hono / CF Workers', 'Kroger API', 'Claude Haiku', 'Supabase Postgres', 'Clerk Auth', 'Stripe'],
-        rationale: [
-          'Cloudflare Workers: zero cold-start cost at low traffic — no idle server charges while revenue ramps.',
-          "Kroger API over scrapers: real SKU prices are the product's core value proposition — estimated prices destroy trust.",
-          'Claude Haiku over Sonnet: grocery lookups need speed and volume tolerance, not reasoning depth — 5× cheaper per call.'
-        ]
-      },
-      {
-        id: 'querygenie',
-        name: 'QueryGenie',
-        status: 'Live',
-        screenshot: '/assets/screenshots/querygenie.jpeg',
-        description: 'Natural language to SQL across 6 dialects — T-SQL, PostgreSQL, MySQL, SQLite, BigQuery, Snowflake — with voice input. Mobile-first, PWA-based. All processing happens in-browser; no server required.',
-        stack: ['React (single-file)', 'sql.js / WASM', 'Claude API (BYOK)', 'Cloudflare Pages', 'PWA / Mobile'],
-        rationale: [
-          'BYOK model: user supplies their own Claude API key — zero AI operating cost, zero billing risk at launch.',
-          'sql.js / WASM: SQLite runs fully client-side — no server needed, queries stay private by architecture.',
-          'PWA architecture: installable on mobile with zero native development cost — app-like experience from the browser.'
-        ]
-      },
-      {
-        id: 'mdash',
-        name: 'mDash',
-        status: 'Live',
-        screenshot: '/assets/screenshots/mdash.jpeg',
-        description: 'Universal document format converter — PDF, DOCX, Excel, HTML, CSV in; linter-perfect Markdown out, and back again. Bidirectional. Entirely client-side: no uploads, no server, nothing leaves the browser. Every output passes markdownlint with zero warnings.',
-        stack: ['React + Vite', 'unified / remark', 'CodeMirror 6', 'Mammoth.js / pdf.js', 'SheetJS', 'docx-js', 'Cloudflare Pages'],
-        rationale: [
-          '100% client-side processing: zero server cost, zero privacy exposure — a genuine selling point in enterprise markets.',
-          'unified / remark pipeline: the only way to guarantee markdownlint-clean AST output, not string-based conversion.',
-          'CodeMirror 6: production-grade editor with live syntax highlighting — critical for the bidirectional edit experience.'
-        ]
-      },
-      {
-        id: 'xtract',
-        name: 'Xtract',
-        status: 'Live',
-        screenshot: '/assets/screenshots/xtract.jpeg',
-        description: 'AI structured data extraction micro-tool. Define a schema of named fields, feed in any natural language document, receive clean JSON with per-field confidence scoring — CONFIRMED through ABSENT — and configurable threshold presets.',
-        stack: ['Next.js 14 App Router', 'Cloudflare Worker (TS)', 'Claude Haiku', 'Cloudflare KV', 'Resend'],
-        rationale: [
-          'Cloudflare Worker for the API: globally distributed, zero cold start, no persistent server cost at low volume.',
-          'Dual sliding-window rate limiting via KV: serverless rate limiting without a database or Redis instance.',
-          'Haiku for extraction: structured JSON is deterministic schema-following — throughput and cost matter more than reasoning.'
-        ]
-      },
-      {
-        id: 'helm',
-        name: 'Helm',
-        status: 'Live',
-        screenshot: '/assets/screenshots/helm.jpeg',
-        description: 'Multi-provider AI command center built natively for a Samsung Galaxy Tab S8 Ultra. Routes queries intelligently across OpenAI, Claude, and local Ollama with prompt compression, semantic caching, RAG retrieval, and real-time execution pipeline visualization.',
-        stack: ['FastAPI + Python', 'React + Tailwind', 'MongoDB', 'OpenAI / Anthropic / Ollama', 'Whisper (voice)', 'Railway + Vercel'],
-        rationale: [
-          'FastAPI + persistent backend: WebSocket streaming and ambient listening require a live server — serverless architecture doesn\'t apply here.',
-          'MongoDB: chat history is variable-shape document data — flexible schema matches better than relational tables.',
-          'Multi-provider routing: redundancy + capability selection — tasks route to OpenAI, Claude, or local Ollama based on cost and context requirements.'
-        ]
-      },
-      {
-        id: 'tapestry',
-        name: 'Tapestry',
-        status: 'Beta',
-        screenshot: '/assets/screenshots/tapestry.jpeg',
-        description: 'Low-code workflow automation platform for SMBs — a self-hosted alternative to Zapier and Make. Build automated workflows by connecting composable action nodes in a visual canvas editor, with manual, webhook, and cron triggers.',
-        stack: ['Bun + Hono', 'React + Vite', 'shadcn/ui', 'Prisma + Cloudflare D1', 'Cloudflare Workers'],
-        rationale: [
-          'Cloudflare Workers + D1: serverless at the edge with a relational database — zero infrastructure to manage at launch.',
-          'Bun runtime: significantly faster than Node for the hot path of workflow execution where latency compounds.',
-          'DAG execution engine: strict dependency graph prevents circular workflows and enables safe parallel step execution.'
-        ]
-      },
-      {
-        id: 'deepsearches',
-        name: 'DeepSearches',
-        status: 'Live',
-        url: 'https://deepsearches.app',
-        screenshot: '/assets/screenshots/deepsearches.jpeg',
-        description: 'Fully transparent, agentic AI research assistant. An Overseer AI orchestrates specialized sub-agents to exhaustively discover and synthesize information from multiple sources — with every reasoning step visible in real time.',
-        stack: ['React + Vite', 'Cloudflare Workers', 'Cloudflare KV', 'OpenAI', 'Google Gemini'],
-        rationale: [
-          'Overseer architecture: a coordinator agent that spawns and manages sub-agents produces more thorough research than a single model pass.',
-          'Cloudflare Workers proxy: keeps API keys server-side, enabling safe household and team sharing via access allowlist.',
-          'Full reasoning transparency: showing every sub-agent decision is the differentiator — users trust results they can verify.'
-        ]
-      },
-      {
-        id: 'protostudio',
-        name: 'protoStudio',
-        status: 'Live',
-        url: 'https://prontoproto.studio',
-        screenshot: '/assets/screenshots/protostudio.jpeg',
-        description: 'AI-powered static HTML site builder for non-technical users. Describe your business in plain language; protoStudio generates a polished, production-ready website and refines it through conversation — no code required.',
-        stack: ['React + Vite', 'Tailwind 4.0', 'Hono / CF Workers', 'Supabase Auth', 'Claude / OpenAI / Gemini', 'Cloudflare Pages'],
-        rationale: [
-          'Patch-protocol loop: surgical section-anchor updates instead of full regeneration — dramatically faster iteration on real sites.',
-          'Multi-provider LLM: abstraction layer lets users bring their own API key for any major model — zero AI cost for the platform.',
-          '7-archetype taste system: CSS personality presets give non-technical users aesthetic vocabulary without design decisions.'
-        ]
-      },
-      {
-        id: 'scriptstories',
-        name: 'ScriptStories',
-        status: 'Beta',
-        url: 'https://scriptstories.app',
-        screenshot: '/assets/screenshots/scriptstories.jpeg',
-        description: 'Voice-driven Requirements Engineering environment for Azure DevOps. Speak requirements naturally; ScriptStories organizes them into Epics, Features, User Stories, Tasks, and Bugs — powered by Gemini Multimodal Live API.',
-        stack: ['React 19 + Vite', 'Cloudflare Workers', 'Google Gemini Live', 'OpenAI / Anthropic', 'Azure DevOps API'],
-        rationale: [
-          'Gemini Multimodal Live API: real-time audio streaming with intent classification — requirements captured as they\'re spoken, not after.',
-          'Spatial backlog view: card-focused interface for organizing items rather than a flat list — designed for the voice-first workflow.',
-          'Multi-provider writers: swap the underlying model without changing the UX — Gemini, OpenAI, and Anthropic all supported.'
-        ]
-      }
-    ];
-
-    function shuffle(arr) {
-      const a = arr.slice();
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
-    }
-
-    function buildCard(p) {
-      const screenshotHtml = p.screenshot
-        ? `<img src="${p.screenshot}" alt="${p.name}" />`
-        : `<div style="width:100%;height:100%;min-height:220px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#111118 0%,#1a1a24 100%);"><span style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:#334155;letter-spacing:0.1em;">screenshot pending</span></div>`;
-
-      const urlHtml = p.url
-        ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-mono text-slate-500 hover:text-brand-400 transition-colors">${p.url.replace(/^https?:\/\//, '')} ↗</a>`
-        : '';
-
-      const stackHtml = p.stack.map(s => `<span class="stack-pill">${s}</span>`).join('');
-
-      const rationaleHtml = p.rationale.map(r =>
-        `<li class="flex gap-2 text-xs text-slate-400"><span class="text-brand-400 shrink-0">→</span><span>${r}</span></li>`
-      ).join('');
-
-      const el = document.createElement('div');
-      el.className = 'product-card card-border rounded-xl overflow-hidden';
-      el.innerHTML = `
-        <div class="grid md:grid-cols-[2fr_3fr]">
-          <div class="product-screenshot">${screenshotHtml}</div>
-          <div class="p-7 space-y-5 border-t border-slate-800/50 md:border-t-0 md:border-l md:border-slate-800/50">
-            <div>
-              <div class="flex items-center gap-3 flex-wrap mb-1">
-                <h3 class="text-xl font-bold text-white">${p.name}</h3>
-                <span class="text-xs font-mono px-2 py-0.5 rounded-full" style="background:rgba(74,222,128,0.08);color:#4ade80;border:1px solid rgba(74,222,128,0.2);">${p.status}</span>
-              </div>
-              ${urlHtml}
-            </div>
-            <p class="text-slate-300 text-sm leading-relaxed">${p.description}</p>
-            <div>
-              <div class="text-xs font-mono text-slate-500 uppercase tracking-widest mb-2.5">Stack</div>
-              <div class="flex flex-wrap gap-1.5">${stackHtml}</div>
-            </div>
-            <div>
-              <div class="text-xs font-mono text-slate-500 uppercase tracking-widest mb-2.5">Rationale</div>
-              <ul class="space-y-2">${rationaleHtml}</ul>
-            </div>
-          </div>
-        </div>`;
-      return el;
-    }
-
-    (function renderProjects() {
-      const list = document.getElementById('products-list');
-      const picks = shuffle(ALL_PROJECTS).slice(0, 3);
-      picks.forEach(p => list.appendChild(buildCard(p)));
-    })();
-
-    // ── Moon phase ─────────────────────────────────────────────────
-    function getMoonFraction() {
-      const known = new Date('2000-01-06T18:14:00Z');
-      const cycle = 29.530588853;
-      const days  = (Date.now() - known.getTime()) / 86400000;
-      return ((days % cycle) + cycle) % cycle / cycle; // 0–1
-    }
-
-    function moonPhaseName(f) {
-      const d = f * 29.53;
-      if (d < 1.85 || d > 27.68) return 'New';
-      if (d < 5.54)  return 'Wax Crescent';
-      if (d < 9.22)  return 'First Qtr';
-      if (d < 12.91) return 'Wax Gibbous';
-      if (d < 16.61) return 'Full';
-      if (d < 20.30) return 'Wan Gibbous';
-      if (d < 23.99) return 'Last Qtr';
-      return 'Wan Crescent';
-    }
-
-    function drawMoon(canvas, f) {
-      const ctx = canvas.getContext('2d');
-      const r = 7, cx = 9, cy = 9;
-      const rx = Math.abs(Math.cos(f * 2 * Math.PI)) * r;
-      ctx.clearRect(0, 0, 18, 18);
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(cx, cy, r, 0, 2 * Math.PI);
-      ctx.clip();
-      ctx.fillStyle = '#111118';
-      ctx.fillRect(cx - r - 1, cy - r - 1, 2*r+2, 2*r+2);
-      ctx.fillStyle = '#4ade80';
-      ctx.beginPath();
-      if (f < 0.5) {
-        ctx.arc(cx, cy, r, -Math.PI/2, Math.PI/2, false);
-        ctx.ellipse(cx, cy, rx, r, 0, Math.PI/2, -Math.PI/2, f > 0.25);
-      } else {
-        ctx.arc(cx, cy, r, Math.PI/2, -Math.PI/2, false);
-        ctx.ellipse(cx, cy, rx, r, 0, -Math.PI/2, Math.PI/2, f > 0.75);
-      }
-      ctx.fill();
-      ctx.restore();
-      ctx.beginPath();
-      ctx.arc(cx, cy, r, 0, 2 * Math.PI);
-      ctx.strokeStyle = 'rgba(74,222,128,0.3)';
-      ctx.lineWidth = 0.75;
-      ctx.stroke();
-    }
-
-    const moonFrac = getMoonFraction();
-    drawMoon(document.getElementById('moonCanvas'), moonFrac);
-    document.getElementById('moonPhase').textContent = moonPhaseName(moonFrac);
-
-    // ── GSAP scroll animations ─────────────────────────────────────
-    gsap.registerPlugin(ScrollTrigger);
-
-    // Hero entrance
-    gsap.set(['#hero-badge','#hero-h1','#hero-sub'], { opacity: 0, y: 24 });
-    gsap.timeline({ delay: 0.1 })
-      .to('#hero-badge', { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' })
-      .to('#hero-h1',    { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out' }, '-=0.15')
-      .to('#hero-sub',   { opacity: 1, y: 0, duration: 0.5,  ease: 'power2.out' }, '-=0.3');
-
-    // Focus section
-    gsap.from('#focus-head', {
-      scrollTrigger: { trigger: '#focus-head', start: 'top 82%', once: true },
-      opacity: 0, y: 20, duration: 0.5, ease: 'power2.out'
-    });
-    document.querySelectorAll('.focus-row').forEach((row, i) => {
-      gsap.from(row, {
-        scrollTrigger: { trigger: row, start: 'top 88%', once: true },
-        opacity: 0, y: 16, duration: 0.5, delay: i * 0.07, ease: 'power2.out'
-      });
-    });
-
-    // Perspective
-    gsap.from('#perspective-head', {
-      scrollTrigger: { trigger: '#perspective-head', start: 'top 82%', once: true },
-      opacity: 0, y: 20, duration: 0.5
-    });
-    gsap.from('#perspective-card', {
-      scrollTrigger: { trigger: '#perspective-card', start: 'top 85%', once: true },
-      opacity: 0, y: 24, duration: 0.6, ease: 'power2.out'
-    });
-
-    // About
-    gsap.from('#about-content', {
-      scrollTrigger: { trigger: '#about-content', start: 'top 82%', once: true },
-      opacity: 0, y: 24, duration: 0.6, ease: 'power2.out'
-    });
-    gsap.from('#products-head', {
-      scrollTrigger: { trigger: '#products-head', start: 'top 82%', once: true },
-      opacity: 0, y: 20, duration: 0.5, ease: 'power2.out'
-    });
-    document.querySelectorAll('.product-card').forEach((card, i) => {
-      gsap.from(card, {
-        scrollTrigger: { trigger: card, start: 'top 88%', once: true },
-        opacity: 0, y: 28, duration: 0.6, delay: i * 0.04, ease: 'power2.out'
-      });
-    });
-
-    // Contact
-    gsap.from('#contact-card', {
-      scrollTrigger: { trigger: '#contact-card', start: 'top 85%', once: true },
-      opacity: 0, y: 24, duration: 0.6, ease: 'power2.out'
-    });
-  </script>
-
 </body>
 </html>
