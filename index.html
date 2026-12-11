@@ -103,7 +103,9 @@
     .hero h1 { font-size: clamp(2.3rem, 7vw, 4.1rem); margin-bottom: 1.25rem; }
     .hero .lead { margin-bottom: 1.75rem; }
     .hero .also { margin-top: 1.25rem; font-size: .95rem; color: var(--muted); }
-    .sticky { position: relative; background: var(--sticky); color: #3b3212; padding: 1.4rem 1.3rem 1.2rem; max-width: 19rem; border-radius: 2px; box-shadow: 0 1px 1px rgba(0,0,0,.08), 0 10px 22px -10px rgba(80,60,0,.45); transform: rotate(-2.5deg); transition: transform .25s ease; font-size: 1rem; justify-self: center; }
+    .me { order: -1; display: grid; grid-template-columns: minmax(7.5rem, 10rem) 1fr; gap: 1.1rem; align-items: center; }
+    .portrait { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; border: 5px solid var(--card); background: var(--paper-2); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 14px 28px -14px rgba(31, 29, 26, .5); transform: rotate(1.5deg); }
+    .sticky { position: relative; background: var(--sticky); color: #3b3212; padding: 1.4rem 1.3rem 1.2rem; max-width: 19rem; border-radius: 2px; box-shadow: 0 1px 1px rgba(0,0,0,.08), 0 10px 22px -10px rgba(80,60,0,.45); transform: rotate(-2.5deg); transition: transform .25s ease; font-size: 1rem; }
     .sticky:hover { transform: rotate(0deg) scale(1.02); }
     .sticky::before { content: ""; position: absolute; top: -10px; left: 50%; width: 84px; height: 22px; transform: translateX(-50%) rotate(1.5deg); background: rgba(255,255,255,.55); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
     .sticky .label { font: 600 .72rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .55rem; display: block; }
@@ -112,7 +114,8 @@
     @media (min-width: 52rem) {
       .hero { padding: 5rem 0 5.5rem; }
       .hero-grid { grid-template-columns: 1fr 18rem; gap: 3rem; }
-      .sticky { margin-top: 2.5rem; }
+      .me { order: 0; display: block; padding-top: .5rem; }
+      .me .sticky { margin: -3.25rem 0 0 -1.5rem; max-width: 15.5rem; }
     }
 
     /* Case study */
@@ -242,11 +245,14 @@
           </div>
           <p class="also">Or find me on <a href="https://www.linkedin.com/in/jonaulson/" rel="me noopener">LinkedIn</a>.</p>
         </div>
-        <aside class="sticky" aria-label="A fun fact">
-          <span class="label">Real job title, 2018</span>
-          <strong>Part-time Chat Bot</strong>
-          <p>Ask me about it.</p>
-        </aside>
+        <div class="me">
+          <img class="portrait" src="/assets/headshot.webp" alt="Jonathan Aulson" width="240" height="300" loading="eager" fetchpriority="high" decoding="async" />
+          <aside class="sticky" aria-label="A fun fact">
+            <span class="label">Real job title, 2018</span>
+            <strong>Part-time Chat Bot</strong>
+            <p>Ask me about it.</p>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -255,15 +261,33 @@
         <div>
           <p class="kicker">The project I point to first</p>
           <h2>A $1 billion billing operation, off Excel in six months</h2>
-          <p>A billing operation behind $1 billion in annual revenue ran on a precarious web of Excel files. I led its move to a cloud-based system built on Microsoft Power Platform and Azure. It took six months.</p>
-          <p>The point wasn't the tech. It was fewer people chasing spreadsheets, and one place to look when someone asks what a contract says.</p>
+          <p>A $1B-revenue parking &amp; hospitality operator ran its billing on a precarious web of Excel files. I led its move to a cloud-based system built on Microsoft Power Platform and Azure. It took six months.</p>
+          <p>The point wasn't the tech. It was fewer people chasing spreadsheets, and one source of truth when someone asks what a contract says. Billing stayed on its 7-day cycle even while two acquired companies were folded in.</p>
         </div>
-        <ul class="stats" aria-label="Results">
+        <ul class="stats" aria-label="Billing results">
           <li class="stat"><b>7 <span class="arrow" aria-hidden="true">→</span><span class="sr-only">down to</span> 2</b><span>FTEs needed to run billing</span></li>
           <li class="stat"><b>8 <span class="arrow" aria-hidden="true">→</span><span class="sr-only">down to</span> 1</b><span>partial-FTE approvers</span></li>
-          <li class="stat"><b>~480k</b><span>saved every year</span></li>
+          <li class="stat"><b>~$480K</b><span>saved every year</span></li>
           <li class="stat"><b>&gt;85%</b><span>less time to onboard a new customer</span></li>
-          <li class="stat wide"><b>1</b><span>single source of truth for contracts and financial data</span></li>
+          <li class="stat wide"><b>40x faster</b><span>turnaround on field revenue data for automated invoicing (2 hours <span aria-hidden="true">→</span><span class="sr-only">down to</span> 3 minutes)</span></li>
+          <li class="stat wide"><b>10% <span class="arrow" aria-hidden="true">→</span><span class="sr-only">down to</span> 5%</b><span>billing error rate</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="forecasting" aria-labelledby="forecast-h">
+      <div class="wrap case">
+        <div>
+          <p class="kicker">Same operator, different problem</p>
+          <h2 id="forecast-h">600 account managers, forecasting weekly instead of daily</h2>
+          <p>For the same operator, I led the build of a forecasting platform. Before it, forecasting ate half an hour of every account manager's day, and the rest ran on hand-refreshed Excel macros and a manual annual roll-forward.</p>
+          <p>We migrated ETL-first, so the Power BI reports people already relied on kept working. None of them had to be rebuilt.</p>
+        </div>
+        <ul class="stats" aria-label="Forecasting results">
+          <li class="stat wide"><b>Daily <span class="arrow" aria-hidden="true">→</span><span class="sr-only">to</span> weekly</b><span>forecasting for 600 account managers: 30 minutes a day became 30–60 minutes a week</span></li>
+          <li class="stat"><b>Gone</b><span>the annual roll-forward, ~2 weeks of manual Excel work</span></li>
+          <li class="stat"><b>2–3 hrs</b><span>a week of analyst macro upkeep, now automated</span></li>
+          <li class="stat wide"><b>3 hrs <span class="arrow" aria-hidden="true">→</span><span class="sr-only">down to</span> 1 hr</b><span>to train a new account manager, now self-serve</span></li>
         </ul>
       </div>
     </section>
