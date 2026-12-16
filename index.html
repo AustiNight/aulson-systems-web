@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Jonathan Aulson · AI and business process consultant, Dallas</title>
-  <meta name="description" content="Jonathan Aulson, Lead Manager at Allata in Dallas. I put AI to work where the business actually runs: prototypes in the room, an AI-first delivery team, and my own AI build pipeline. Open to project work and director or VP roles." />
+  <meta name="description" content="Jonathan Aulson, Lead Manager at Allata in Dallas. I put AI to work where the business actually runs: prototypes in the room, an AI-first delivery team, and my own AI build pipeline." />
   <link rel="canonical" href="https://aulson.pro/" />
   <meta name="theme-color" content="#f7f4ee" />
   <meta name="color-scheme" content="light" />
@@ -273,6 +273,24 @@
     @media (min-width: 60rem) { .apps { grid-template-columns: repeat(3, 1fr); } }
     .human { margin-top: clamp(2.5rem, 6vw, 3.5rem); padding-top: 1.5rem; border-top: 1px solid var(--line-2); font: italic 400 1.15rem/1.55 var(--serif); color: var(--ink-2); max-width: 46rem; }
 
+    /* Bio & headshot */
+    .bio-grid { display: grid; border-top: 2px solid var(--ink); }
+    .bio-card { padding: 1.75rem 0; border-bottom: 1px solid var(--line); }
+    .bio-card .bio-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .75rem; }
+    .bio-card h3 { font-size: 1.35rem; }
+    .bio-card p { color: var(--ink-2); max-width: 46rem; margin: 0; }
+    .btn-copy { min-height: 44px; min-width: 6.5rem; padding: .5rem 1rem; font-size: .95rem; flex-shrink: 0; }
+    .shot-card { padding: 1.75rem 0; display: flex; flex-direction: column; align-items: flex-start; }
+    .shot-card h3 { font-size: 1.35rem; margin-bottom: 1rem; }
+    .shot-card img { width: 100%; max-width: 15rem; aspect-ratio: 4 / 5; object-fit: cover; background: var(--paper-2); margin-bottom: 1.25rem; }
+    .shot-card .credit { margin: 1rem 0 0; font-size: .9rem; color: var(--muted); max-width: 18rem; }
+    @media (min-width: 60rem) {
+      .bio-grid { grid-template-columns: 2fr 1fr; }
+      .bio-list { padding-right: 2.5rem; }
+      .bio-list .bio-card:last-child { border-bottom: 0; }
+      .shot-card { padding: 1.75rem 0 1.75rem 2.5rem; border-left: 1px solid var(--line); }
+    }
+
     /* Contact */
     .contact-grid { display: grid; gap: 0; border-top: 2px solid var(--ink); }
     .contact-card { padding: 1.75rem 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; align-items: flex-start; }
@@ -302,6 +320,7 @@
         <a class="hide-sm" href="#leadership">Leadership</a>
         <a class="hide-sm" href="#career">Career</a>
         <a class="hide-sm" href="#after-hours">After hours</a>
+        <a class="hide-sm" href="#bio">Bio</a>
         <a class="nav-cta" href="#contact">Contact</a>
       </nav>
     </div>
@@ -626,11 +645,11 @@
             <div class="body"><h4>Room Pallet <span class="kind">Invite only</span></h4><p>Redesigns a room from one photo and a sentence, with real products you can buy.</p><p class="stack">TanStack Start, React, Supabase, Gemini, Cloudflare Workers</p><p class="go">Request access</p></div>
           </a></li>
           <li><a class="app" href="https://scriptstories.app/" rel="noopener">
-            <img src="/assets/apps/scriptstories-2026-12-15.webp" alt="ScriptStories after importing a sample meeting about a customer returns portal: the transcript on the left and generated epic, feature and story cards on the right" width="720" height="450" loading="lazy" decoding="async" />
+            <img src="/assets/apps/scriptstories-2026-12-16.webp" alt="ScriptStories after importing a sample meeting about a customer returns portal: the transcript on the left and generated epic, feature and story cards on the right" width="720" height="450" loading="lazy" decoding="async" />
             <div class="body"><h4>ScriptStories <span class="kind">Invite only</span></h4><p>Turns meeting talk into Azure DevOps epics, features, stories and bugs.</p><p class="stack">React, Vite, Gemini, FFmpeg.wasm, Cloudflare Workers</p><p class="go">Request access</p></div>
           </a></li>
           <li><a class="app" href="https://querygenie.app/" rel="noopener">
-            <img src="/assets/apps/querygenie-2026-12-15.webp" alt="QueryGenie answering a plain-English question about overdue invoice balances by region with generated PostgreSQL" width="720" height="450" loading="lazy" decoding="async" />
+            <img src="/assets/apps/querygenie-2026-12-16.webp" alt="QueryGenie answering a plain-English question about overdue invoice balances by region with generated PostgreSQL" width="720" height="450" loading="lazy" decoding="async" />
             <div class="body"><h4>QueryGenie <span class="kind">Invite only</span></h4><p>Turns plain-English questions, typed or spoken, into SQL for six database dialects.</p><p class="stack">React, Node.js, Claude API, Cloudflare Pages</p><p class="go">Request access</p></div>
           </a></li>
           <li><a class="app" href="https://mdashapp.com/" rel="noopener">
@@ -661,6 +680,50 @@
         <p class="more">The full collection is on my <a href="https://app-carousel.jonathan-aulson.workers.dev/" rel="noopener">App Carousel</a>.</p>
 
         <p class="human">Away from a keyboard I'm usually paddle-boarding, hiking, or helping out at my family's ranch near Waxahachie. I also spent several months volunteering in Santa Cruz, Bolivia.</p>
+      </div>
+    </section>
+
+    <section id="bio" class="rule" aria-labelledby="bio-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="label">Bio &amp; headshot</p>
+          <div class="head-body">
+            <h2 id="bio-h">Introducing me? Use these</h2>
+            <p class="intro">For event hosts, partners and anyone writing an introduction. Copy whichever length fits.</p>
+          </div>
+        </div>
+        <div class="bio-grid">
+          <div class="bio-list">
+            <div class="bio-card">
+              <div class="bio-top">
+                <h3 id="bio-one-h">One line</h3>
+                <button type="button" class="btn btn-line btn-copy" data-copy="bio-one" aria-describedby="bio-one-h">Copy</button>
+              </div>
+              <p id="bio-one">Jonathan Aulson is a Dallas consultant at Allata who puts AI to work in the business processes companies run on.</p>
+            </div>
+            <div class="bio-card">
+              <div class="bio-top">
+                <h3 id="bio-short-h">Short</h3>
+                <button type="button" class="btn btn-line btn-copy" data-copy="bio-short" aria-describedby="bio-short-h">Copy</button>
+              </div>
+              <p id="bio-short">Jonathan Aulson is a Lead Manager at Allata in Dallas, working where AI meets business process. He moved a $1 billion billing operation off spreadsheets in six months, and he grew his delivery team from 21 to 531 story points a sprint by rebuilding how it works with AI.</p>
+            </div>
+            <div class="bio-card">
+              <div class="bio-top">
+                <h3 id="bio-full-h">Full</h3>
+                <button type="button" class="btn btn-line btn-copy" data-copy="bio-full" aria-describedby="bio-full-h">Copy</button>
+              </div>
+              <p id="bio-full">Jonathan Aulson is a Lead Manager at Allata in Dallas, where he works where AI meets business process. He finds the manual, spreadsheet-bound work that slows an operation down, replaces it with systems people actually use, and measures what changed. His recent work includes moving a $1 billion billing operation onto Power Platform and Azure in six months, a forecasting platform that moved 600 account managers from daily to weekly forecasts, and an order-to-cash redesign built from distribution-center floors and delivery ride-alongs. He led his own delivery team from 21 to 531 story points a sprint by rebuilding how it works with AI, and wrote about it in The Bottleneck Moved. Earlier, he was Vice President of Technology Solutions at a global marketing company, with leadership roles in HR software, retail management and residential construction. He also volunteered for several months in Santa Cruz, Bolivia.</p>
+            </div>
+          </div>
+          <div class="shot-card">
+            <h3>Headshot</h3>
+            <img src="/assets/headshot-2026-12-15.webp" alt="Jonathan Aulson headshot: burgundy suit and round glasses, with downtown towers behind him" width="600" height="750" loading="lazy" decoding="async" />
+            <a class="btn btn-solid" href="/assets/jonathan-aulson-headshot-2026-12-16.jpg" download="jonathan-aulson-headshot.jpg">Download headshot (JPG)</a>
+            <p class="credit">Photo: Jonathan Aulson. Free to use with an introduction or event listing.</p>
+          </div>
+        </div>
+        <p id="copy-status" class="sr-only" aria-live="polite"></p>
       </div>
     </section>
 
@@ -695,5 +758,57 @@
       <p>A single static page. No cookies, no trackers.</p>
     </div>
   </footer>
+  <script>
+  (function () {
+    var status = document.getElementById('copy-status');
+    function legacyCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+      }
+      return Promise.resolve(legacyCopy(text));
+    }
+    function selectText(el) {
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
+      var label = btn.textContent;
+      var timer;
+      btn.addEventListener('click', function () {
+        var source = document.getElementById(btn.getAttribute('data-copy'));
+        var name = document.getElementById(btn.getAttribute('aria-describedby')).textContent;
+        copyText(source.textContent.trim()).then(function (ok) {
+          clearTimeout(timer);
+          if (ok) {
+            btn.textContent = 'Copied';
+            status.textContent = name + ' bio copied to the clipboard.';
+          } else {
+            selectText(source);
+            btn.textContent = 'Selected';
+            status.textContent = 'Could not copy automatically. The ' + name.toLowerCase() + ' bio is selected; copy it with your device.';
+          }
+          timer = setTimeout(function () { btn.textContent = label; status.textContent = ''; }, 2000);
+        });
+      });
+    });
+  })();
+  </script>
 </body>
 </html>
