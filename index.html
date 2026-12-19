@@ -238,7 +238,9 @@
     .quote blockquote { margin: 0 0 1.25rem; font: italic 400 1.14rem/1.55 var(--serif); color: var(--ink); flex: 1; }
     .quote figcaption { font-size: .9rem; color: var(--muted); line-height: 1.45; }
     .quote figcaption b { color: var(--ink); display: block; font-weight: 600; }
-    .more { margin-top: 2.5rem; }
+    .quote .sw { flex: 1; margin-bottom: 1.25rem; }
+    .quote .sw blockquote { margin: 0; }
+    .see-more { margin-top: 2.5rem; }
     @media (min-width: 56rem) { .quotes { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
 
     /* After hours */
@@ -259,16 +261,24 @@
     .apps-h { font: 600 .75rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 1rem; }
     .games-h { margin-top: clamp(2.5rem, 6vw, 3.5rem); }
     .apps { display: grid; gap: 1.25rem; grid-template-columns: 1fr; list-style: none; margin: 0; padding: 0; }
-    .app { display: block; height: 100%; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); transition: border-color .15s ease; }
-    .app:hover { border-color: var(--accent); color: var(--ink); text-decoration: none; }
-    .app:hover .go { text-decoration: underline; }
+    .apps > li { display: flex; }
+    .app { display: flex; flex-direction: column; width: 100%; background: var(--surface); border: 1px solid var(--line); transition: border-color .15s ease; }
+    .app:has(a:hover) { border-color: var(--accent); }
+    .app-link { display: block; text-decoration: none; color: var(--ink); }
+    .app-link:hover { color: var(--ink); text-decoration: none; }
+    .app-link:hover h4 { color: var(--accent-dark); }
     .app img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); background: var(--paper); }
-    .app .body { padding: .9rem 1rem 1rem; }
-    .app h4 { margin: 0; font: 600 1.08rem/1.3 var(--serif); display: flex; justify-content: space-between; gap: .75rem; align-items: baseline; }
+    .app h4 { margin: 0; padding: .9rem 1rem 0; font: 600 1.08rem/1.3 var(--serif); display: flex; justify-content: space-between; gap: .75rem; align-items: baseline; }
     .app .kind { font: 500 .78rem/1 var(--sans); color: var(--muted); white-space: nowrap; }
+    .app .body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 0 1rem 1rem; }
     .app p { margin: .35rem 0 0; font-size: .92rem; color: var(--muted); line-height: 1.45; }
+    .app details.more { margin: .1rem 0 0; }
+    .app details.more > summary { min-height: 2.25rem; font-size: .88rem; }
+    .app details.more[open] > summary { margin-bottom: 0; }
+    .app details.more p { margin-top: .2rem; }
     .app .stack { margin-top: .4rem; font-size: .82rem; color: var(--muted); }
-    .app .go { margin-top: .5rem; font-size: .9rem; font-weight: 600; color: var(--accent); }
+    .app .go { margin-top: auto; padding-top: .35rem; font-size: .9rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+    .app .go:hover { text-decoration: underline; color: var(--accent-dark); }
     @media (min-width: 36rem) { .apps { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 60rem) { .apps { grid-template-columns: repeat(3, 1fr); } }
     .human { margin-top: clamp(2.5rem, 6vw, 3.5rem); padding-top: 1.5rem; border-top: 1px solid var(--line-2); font: italic 400 1.15rem/1.55 var(--serif); color: var(--ink-2); max-width: 46rem; }
@@ -295,7 +305,8 @@
     .contact-grid { display: grid; gap: 0; border-top: 2px solid var(--ink); }
     .contact-card { padding: 1.75rem 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; align-items: flex-start; }
     .contact-card h3 { margin-bottom: .6rem; }
-    .contact-card p { color: var(--ink-2); flex: 1; max-width: 32rem; margin-bottom: 1.5rem; }
+    .contact-card .sw { flex: 1; max-width: 32rem; margin-bottom: 1.5rem; }
+    .contact-card p { color: var(--ink-2); margin: 0; }
     .direct { margin-top: 2rem; font-size: 1.05rem; color: var(--ink-2); }
     .direct a { font-weight: 600; }
     @media (min-width: 48rem) {
@@ -307,6 +318,58 @@
     footer { border-top: 1px solid var(--line); padding: 2rem 0 2.5rem; font-size: .9rem; color: var(--muted); }
     footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
     footer p { margin: 0; }
+
+    /* Read more: native <details class="more">, styled as a quiet text link */
+    details.more { margin: .35rem 0 0; }
+    details.more > summary { display: inline-flex; align-items: center; min-height: 2.5rem; padding: .3rem 0; cursor: pointer; list-style: none; font: 600 .92rem/1.3 var(--sans); color: var(--accent); -webkit-user-select: none; user-select: none; }
+    details.more > summary::-webkit-details-marker { display: none; }
+    details.more > summary::marker { content: ""; }
+    details.more > summary::after { content: ""; width: .4em; height: .4em; margin-left: .55em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-.15em) rotate(45deg); transition: transform .15s ease; }
+    details.more[open] > summary::after { transform: translateY(.1em) rotate(-135deg); }
+    details.more > summary:hover { color: var(--accent-dark); text-decoration: underline; text-underline-offset: .2em; }
+    details.more > summary .ml { display: none; }
+    details.more[open] > summary .mo { display: none; }
+    details.more[open] > summary .ml { display: inline; }
+    details.more[open] > summary { margin-bottom: .6rem; }
+    /* Swap: a short version that the full version replaces while open */
+    .sw:has(> details.more[open]) > .sw-brief { display: none; }
+    .sw-brief > :last-child { margin-bottom: 0; }
+    .hero .sw { margin-bottom: 1.5rem; }
+    .hero .sw-brief .lead, .hero .sw-brief .hero-proof { margin-bottom: 1rem; }
+    .hero .sw-brief .hero-proof { margin-bottom: 0; }
+    .hero details.more .hero-proof { margin-bottom: .5rem; }
+    .sec-head .sw-brief { margin: 0; }
+    .sec-head details.more p.intro { margin-top: 0; }
+    .case .sw-brief { color: var(--ink-2); margin: 0; max-width: 34rem; }
+    .case details.more .cap { margin-top: .25rem; }
+    .roi .roi-head { grid-template-columns: 1fr; }
+    .roi-head dt { font-size: .86rem; color: var(--muted); margin-bottom: .3rem; }
+    .roi-head dd { margin: 0; font: 600 clamp(1.9rem, 3.6vw, 2.5rem)/1.1 var(--serif); letter-spacing: -.01em; font-variant-numeric: lining-nums; }
+    .roi details.more > div > p:first-child { margin-bottom: 1.5rem; }
+    .principles-sw details.more > div > p.intro-2 { color: var(--muted); font-size: 1.08rem; margin: 0 0 1.25rem; }
+    .principles-sw > details.more { margin-top: .75rem; }
+    .principles-brief p { font-size: .98rem; }
+    .team .sw-brief { color: var(--ink-2); max-width: 38rem; margin: 0; }
+    .team details.more > div > p:last-child { margin-bottom: 0; }
+    .team-text .bn { margin-top: 1rem; }
+    .career details.more { margin: 0; }
+    .career details.more > p { margin-top: .1rem; }
+    .example .sw-brief { margin: 0; }
+    .example details.more { margin: -.5rem 0 0; }
+    .example details.more > div { display: grid; gap: 1rem; }
+    .factory .sw-brief { margin: 0; }
+    .factory details.more > div > p:last-child { margin-bottom: 0; }
+    .bio-card .bio-top { margin-bottom: .25rem; }
+    .bio-card .bio-top + p { margin-top: .5rem; }
+    .bio-card details.more { margin: 0; }
+
+    @media print {
+      .top, .skip, details.more > summary, .btn-copy { display: none !important; }
+      .after { background: none; }
+    }
+    @media print {
+      details.more::details-content { content-visibility: visible; display: block; }
+    }
   </style>
 </head>
 <body>
@@ -332,12 +395,25 @@
         <div class="hero-text">
           <p class="label">Lead Manager at Allata · Dallas, TX</p>
           <h1 id="hero-h">I put AI to work where the business actually runs.</h1>
-          <p class="lead">I'm Jonathan Aulson, a consultant with 15+ years in business analysis, software implementation and delivery. Today most of that work runs through AI, not as a slide in a strategy deck but in the way the work gets done.</p>
-          <ul class="hero-proof">
-            <li><b>Prototypes in the room.</b> I build clickable, AI-assisted mockups during stakeholder meetings, so weeks of back-and-forth become same-day decisions.</li>
-            <li><b>An AI-first delivery team.</b> We went from 21 to 531 story points a sprint by rebuilding how we work with AI.</li>
-            <li><a href="#after-hours"><b>My own build pipeline.</b> A crew of AI agents that turns a one-line brief into a tested, deployed app.</a></li>
-          </ul>
+          <div class="sw">
+            <div class="sw-brief">
+              <p class="lead">I'm Jonathan Aulson, a consultant with 15+ years in business analysis, software implementation and delivery, and today most of that work runs through AI.</p>
+              <ul class="hero-proof">
+                <li><b>Prototypes in the room.</b> Clickable AI mockups, built during the meeting.</li>
+                <li><b>An AI-first delivery team.</b> From 21 to 531 story points a sprint.</li>
+                <li><a href="#after-hours"><b>My own build pipeline.</b> AI agents that turn a one-line brief into a deployed app.</a></li>
+              </ul>
+            </div>
+            <details class="more">
+              <summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> of the introduction</span></summary>
+              <p class="lead">I'm Jonathan Aulson, a consultant with 15+ years in business analysis, software implementation and delivery. Today most of that work runs through AI, not as a slide in a strategy deck but in the way the work gets done.</p>
+              <ul class="hero-proof">
+                <li><b>Prototypes in the room.</b> I build clickable, AI-assisted mockups during stakeholder meetings, so weeks of back-and-forth become same-day decisions.</li>
+                <li><b>An AI-first delivery team.</b> We went from 21 to 531 story points a sprint by rebuilding how we work with AI.</li>
+                <li><a href="#after-hours"><b>My own build pipeline.</b> A crew of AI agents that turns a one-line brief into a tested, deployed app.</a></li>
+              </ul>
+            </details>
+          </div>
           <div class="btns">
             <a class="btn btn-solid" href="mailto:jonathan@aulson.pro?subject=Project%20inquiry">Discuss a project</a>
             <a class="btn btn-line" href="mailto:jonathan@aulson.pro?subject=Comparing%20notes">Compare notes</a>
@@ -369,7 +445,13 @@
           <p class="label">Selected work</p>
           <div class="head-body">
             <h2 id="work-h">Three projects that started with the people doing the work</h2>
-            <p class="intro">The first two were for a $1B-revenue parking &amp; hospitality operator. Each started with people doing by hand what a system should do, and each ended with numbers the client could check. The third was an order-to-cash redesign for a retail distributor, and it started on the warehouse floor and the delivery route.</p>
+            <div class="sw">
+              <p class="intro sw-brief">Two platforms for a $1B-revenue parking &amp; hospitality operator, and an order-to-cash redesign for a retail distributor.</p>
+              <details class="more">
+                <summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> about these projects</span></summary>
+                <p class="intro">The first two were for a $1B-revenue parking &amp; hospitality operator. Each started with people doing by hand what a system should do, and each ended with numbers the client could check. The third was an order-to-cash redesign for a retail distributor, and it started on the warehouse floor and the delivery route.</p>
+              </details>
+            </div>
           </div>
         </div>
 
@@ -377,6 +459,10 @@
           <div class="case-text">
             <p class="case-meta"><b>Case 01</b>Billing modernization</p>
             <h3 id="billing-h">A $1B billing operation, off Excel in six months</h3>
+            <div class="sw">
+            <p class="sw-brief">I led the move to Microsoft Power Platform and Azure.</p>
+            <details class="more">
+            <summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> about Case 01</span></summary>
             <div class="cap">
               <div>
                 <h4>The problem</h4>
@@ -386,6 +472,8 @@
                 <h4>What I did</h4>
                 <p>I led the move to a cloud-based system on Microsoft Power Platform and Azure, delivered in six months. Contracts and financial data now live in one source of truth, and billing held its 7-day cycle while two acquired companies were folded in.</p>
               </div>
+            </div>
+            </details>
             </div>
           </div>
           <div class="case-results">
@@ -405,6 +493,10 @@
           <div class="case-text">
             <p class="case-meta"><b>Case 02</b>Forecasting platform</p>
             <h3 id="forecast-h">600 account managers, forecasting weekly instead of daily</h3>
+            <div class="sw">
+            <p class="sw-brief">I led the build of a forecasting platform for the same operator.</p>
+            <details class="more">
+            <summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> about Case 02</span></summary>
             <div class="cap">
               <div>
                 <h4>The problem</h4>
@@ -414,6 +506,8 @@
                 <h4>What I did</h4>
                 <p>I led the build of a forecasting platform for the same operator. We migrated ETL-first, so the Power BI reports people already relied on kept working. None of them had to be rebuilt, and nobody's reporting went dark during the switch.</p>
               </div>
+            </div>
+            </details>
             </div>
           </div>
           <div class="case-results">
@@ -427,20 +521,28 @@
           </div>
         </article>
 
-        <div class="roi" id="roi">
+        <div class="roi" id="roi" data-expand>
           <div>
             <p class="label">The combined return</p>
             <h3>What the two platforms are worth together</h3>
-            <p>A combined ROI analysis looked at both platforms side by side. The staffing and time reductions above were measured directly. The dollar figures below are estimates: they apply market salary rates and industry assumptions to those measurements, so I show them as ranges.</p>
           </div>
-          <div>
-            <dl>
-              <div><dt>Platform investment</dt><dd>~$4.15M</dd></div>
-              <div><dt>Annual savings <span class="est">Est.</span></dt><dd>$5.4M–$6.0M</dd></div>
-              <div><dt>Payback period <span class="est">Est.</span></dt><dd>8.4–9.2 months</dd></div>
+          <div class="sw">
+            <dl class="sw-brief roi-head">
               <div><dt>Three-year ROI <span class="est">Est.</span></dt><dd>293%–331%</dd></div>
             </dl>
-            <p class="fine">The largest single driver is account manager time recovered from daily forecasting.</p>
+            <details class="more">
+              <summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> about how the return was estimated</span></summary>
+              <div>
+                <p>A combined ROI analysis looked at both platforms side by side. The staffing and time reductions above were measured directly. The dollar figures below are estimates: they apply market salary rates and industry assumptions to those measurements, so I show them as ranges.</p>
+                <dl>
+                  <div><dt>Platform investment</dt><dd>~$4.15M</dd></div>
+                  <div><dt>Annual savings <span class="est">Est.</span></dt><dd>$5.4M–$6.0M</dd></div>
+                  <div><dt>Payback period <span class="est">Est.</span></dt><dd>8.4–9.2 months</dd></div>
+                  <div><dt>Three-year ROI <span class="est">Est.</span></dt><dd>293%–331%</dd></div>
+                </dl>
+                <p class="fine">The largest single driver is account manager time recovered from daily forecasting.</p>
+              </div>
+            </details>
           </div>
         </div>
 
@@ -448,6 +550,10 @@
           <div class="case-text">
             <p class="case-meta"><b>Case 03</b>Process redesign</p>
             <h3 id="o2c-h">Order-to-cash, redesigned from the delivery route up</h3>
+            <div class="sw">
+            <p class="sw-brief">I was on the Allata team that redesigned a retail distributor's order-to-cash process.</p>
+            <details class="more">
+            <summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> about Case 03</span></summary>
             <div class="cap">
               <div>
                 <h4>The problem</h4>
@@ -457,6 +563,8 @@
                 <h4>What we did</h4>
                 <p>At Allata, I was on the team that redesigned it from the ground up, starting with the people doing the work. We visited its distribution centers in Utah and Virginia Beach, rode shotgun on delivery routes, and signed up as gig drivers on the mobile app it uses for flex delivery capacity, so we could see the process from every seat. Those interviews and ride-alongs drove the new design.</p>
               </div>
+            </div>
+            </details>
             </div>
           </div>
           <div class="case-results">
@@ -477,10 +585,21 @@
           <p class="label">How I lead</p>
           <div class="head-body">
             <h2 id="lead-h">The work between the business and the build</h2>
-            <p class="intro">Most of what I do is keep technical work tied to a business result, and keep the people paying for it invested. A few habits do most of the work.</p>
+            <p class="intro">Most of what I do is keep technical work tied to a business result, and keep the people paying for it invested.</p>
           </div>
         </div>
 
+        <div class="sw principles-sw">
+        <ul class="principles principles-brief sw-brief">
+          <li><h3>I prototype in the room</h3><p>Live AI mockups, same-day decisions.</p></li>
+          <li><h3>I take the at-risk project</h3><p>An at-risk Naehas rollout, on time and under budget.</p></li>
+          <li><h3>I translate</h3><p>Technical ideas, as business stories.</p></li>
+          <li><h3>I build the measurement in first</h3><p>Success defined and measured before the build.</p></li>
+        </ul>
+        <details class="more">
+        <summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> about how I lead and the tools I work with</span></summary>
+        <div>
+        <p class="intro-2">A few habits do most of the work.</p>
         <ul class="principles">
           <li>
             <h3>I prototype in the room</h3>
@@ -499,6 +618,10 @@
             <p>Before anything gets built, we agree on what success is worth and how we'll measure it: the baseline, the numbers to track, and where the data comes from. That tracking ships with the system, so once it's live, the client and I can both see what it returned and what to build next.</p>
           </li>
         </ul>
+        <p class="tools"><b>What I work with:</b> Microsoft Power Platform (Dataverse, Power Automate, Power BI), Azure Functions, Static Web Apps, Container Apps, Blob Storage and Logic Apps, AI prototyping and copilots, and integrations that connect on-premises systems to the cloud.</p>
+        </div>
+        </details>
+        </div>
 
         <div class="team">
           <p class="velocity"><span class="sr-only">Story points per sprint for my team: 21, then 84, then 531.</span>
@@ -508,13 +631,19 @@
           <div class="team-text">
             <p class="label">AI on a delivery team</p>
             <h3>What happened when my team changed how it works</h3>
-            <p>Earlier this year my three-engineer team went from 21 to 84 story points a sprint, with the same people. That number convinced me we've been hiring software teams wrong, and I wrote about why in <i>The Bottleneck Moved</i>.</p>
-            <p>The number kept climbing. In its most recent sprint, my team closed 531 points. Story points are a rough measure, but a change that size means the work itself has a different shape now, and so does the job of leading it.</p>
-            <p><a href="https://www.linkedin.com/pulse/bottleneck-moved-jonathan-aulson-lf6dc/" rel="noopener">Read <i>The Bottleneck Moved</i> on LinkedIn</a></p>
+            <div class="sw">
+              <p class="sw-brief">My three-engineer team went from 21 to 84 points a sprint, then 531 in its latest.</p>
+              <details class="more">
+                <summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> about my team's results</span></summary>
+                <div>
+                  <p>Earlier this year my three-engineer team went from 21 to 84 story points a sprint, with the same people. That number convinced me we've been hiring software teams wrong, and I wrote about why in <i>The Bottleneck Moved</i>.</p>
+                  <p>The number kept climbing. In its most recent sprint, my team closed 531 points. Story points are a rough measure, but a change that size means the work itself has a different shape now, and so does the job of leading it.</p>
+                </div>
+              </details>
+            </div>
+            <p class="bn"><a href="https://www.linkedin.com/pulse/bottleneck-moved-jonathan-aulson-lf6dc/" rel="noopener">Read <i>The Bottleneck Moved</i> on LinkedIn</a></p>
           </div>
         </div>
-
-        <p class="tools"><b>What I work with:</b> Microsoft Power Platform (Dataverse, Power Automate, Power BI), Azure Functions, Static Web Apps, Container Apps, Blob Storage and Logic Apps, AI prototyping and copilots, and integrations that connect on-premises systems to the cloud.</p>
       </div>
     </section>
 
@@ -532,14 +661,16 @@
               <span class="when">2022 – now</span>
               <div>
                 <p class="role">Lead Manager <span class="org">· Allata, Dallas</span></p>
-                <p>Leading project delivery for Allata's clients, including the billing and forecasting platforms above.</p>
+                <details class="more"><summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> about Lead Manager at Allata</span></summary>
+                <p>Leading project delivery for Allata's clients, including the billing and forecasting platforms above.</p></details>
               </div>
             </li>
             <li>
               <span class="when">2021 – 2022</span>
               <div>
                 <p class="role">Engagement Manager <span class="org">· Naehas</span></p>
-                <p>Marketing technology for the heavily regulated banking industry. Led projects for top-tier enterprise clients as engagement manager and solution engineer, delivered an at-risk rollout for its largest revenue client on time and under budget, and built a company-wide proof of concept for project, budget and resource planning.</p>
+                <details class="more"><summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> about Engagement Manager at Naehas</span></summary>
+                <p>Marketing technology for the heavily regulated banking industry. Led projects for top-tier enterprise clients as engagement manager and solution engineer, delivered an at-risk rollout for its largest revenue client on time and under budget, and built a company-wide proof of concept for project, budget and resource planning.</p></details>
               </div>
             </li>
             <li>
@@ -552,14 +683,16 @@
               <span class="when">2018 – 2020</span>
               <div>
                 <p class="role">Success Consultant / Technical Project Manager <span class="org">· TalentGuard, Austin</span></p>
-                <p>HR software company of 25–50 people, built on Azure and .NET. Joined in customer advocacy and engagement, then moved into consulting and technical project management.</p>
+                <details class="more"><summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> about my TalentGuard roles</span></summary>
+                <p>HR software company of 25–50 people, built on Azure and .NET. Joined in customer advocacy and engagement, then moved into consulting and technical project management.</p></details>
               </div>
             </li>
             <li>
               <span class="when">2014 – 2018</span>
               <div>
                 <p class="role">Partner <span class="org">· Aulson Enterprises, Dallas–Fort Worth</span></p>
-                <p>Our family business in residential investment, construction and remodeling, and rental property management. I managed the purchase, renovation, operation and sale of properties in Plano, Dallas and Waxahachie, with three permanent employees plus part-time staff.</p>
+                <details class="more"><summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> about Aulson Enterprises</span></summary>
+                <p>Our family business in residential investment, construction and remodeling, and rental property management. I managed the purchase, renovation, operation and sale of properties in Plano, Dallas and Waxahachie, with three permanent employees plus part-time staff.</p></details>
               </div>
             </li>
             <li>
@@ -594,19 +727,34 @@
         </div>
         <div class="quotes">
           <figure class="quote">
-            <blockquote>“Jonathan is an exceptional leader and mentor who has been instrumental in guiding my career path over the past two years. He is a manager who recognizes the full potential of his employees and empowers them to become leaders in their areas of expertise. Jonathan's client focus, technical and business expertise, and executive leadership skills are an asset to any organization.”</blockquote>
+            <div class="sw">
+              <blockquote class="sw-brief">“Jonathan is an exceptional leader and mentor …”</blockquote>
+              <details class="more"><summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> of Monica Fannon's recommendation</span></summary>
+                <blockquote>“Jonathan is an exceptional leader and mentor who has been instrumental in guiding my career path over the past two years. He is a manager who recognizes the full potential of his employees and empowers them to become leaders in their areas of expertise. Jonathan's client focus, technical and business expertise, and executive leadership skills are an asset to any organization.”</blockquote>
+              </details>
+            </div>
             <figcaption><b>Monica Fannon, MBA</b>Sr Principal, Technical Product Management · reported to me directly</figcaption>
           </figure>
           <figure class="quote">
-            <blockquote>“Jonathan was at the heart of RAPP's process and project management teams, in this role he was able to create processes where they did not exist … I highly recommend him to anyone looking for a leader with a diverse technology skill-set along with the ability to apply that skill-set effectively through a team.”</blockquote>
+            <div class="sw">
+              <blockquote class="sw-brief">“… he was able to create processes where they did not exist …”</blockquote>
+              <details class="more"><summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> of Pep Carrera's recommendation</span></summary>
+                <blockquote>“Jonathan was at the heart of RAPP's process and project management teams, in this role he was able to create processes where they did not exist … I highly recommend him to anyone looking for a leader with a diverse technology skill-set along with the ability to apply that skill-set effectively through a team.”</blockquote>
+              </details>
+            </div>
             <figcaption><b>Pep Carrera</b>CEO · managed me directly</figcaption>
           </figure>
           <figure class="quote">
-            <blockquote>“… one of the most trustworthy guys I have ever worked with. He is a critical thinker and very process driven. … His patience dealing with difficult people is admirable. I would pick him for my team in a heart beat.”</blockquote>
+            <div class="sw">
+              <blockquote class="sw-brief">“… one of the most trustworthy guys I have ever worked with.”</blockquote>
+              <details class="more"><summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> of Mike Cheves's recommendation</span></summary>
+                <blockquote>“… one of the most trustworthy guys I have ever worked with. He is a critical thinker and very process driven. … His patience dealing with difficult people is admirable. I would pick him for my team in a heart beat.”</blockquote>
+              </details>
+            </div>
             <figcaption><b>Mike Cheves</b>CEO, Hurricane Group · worked on the same team</figcaption>
           </figure>
         </div>
-        <p class="more"><a href="https://www.linkedin.com/in/jonaulson/" rel="noopener">More recommendations on LinkedIn</a></p>
+        <p class="see-more"><a href="https://www.linkedin.com/in/jonaulson/" rel="noopener">More recommendations on LinkedIn</a></p>
       </div>
     </section>
 
@@ -620,64 +768,114 @@
         </div>
 
         <div class="factory">
-          <div class="factory-text">
-            <p class="lead">Off the clock I run my own software factory: a pipeline of AI agents that takes a one-line brief and turns it into a tested, deployed product, then delivers it to me over Telegram.</p>
-            <p>It has built games, visual novels and real-estate property reports. I run it to stay hands-on with what AI can and can't do yet, and that practice shapes the advice I give clients about where AI fits in their own processes.</p>
+          <div class="factory-text sw">
+            <p class="lead sw-brief">Off the clock I run my own software factory: a pipeline of AI agents that turns a one-line brief into a tested, deployed product.</p>
+            <details class="more">
+              <summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> about my software factory</span></summary>
+              <div>
+                <p class="lead">Off the clock I run my own software factory: a pipeline of AI agents that takes a one-line brief and turns it into a tested, deployed product, then delivers it to me over Telegram.</p>
+                <p>It has built games, visual novels and real-estate property reports. I run it to stay hands-on with what AI can and can't do yet, and that practice shapes the advice I give clients about where AI fits in their own processes.</p>
+              </div>
+            </details>
           </div>
           <div class="example">
             <img src="/assets/apps/delivery-forecaster-2026-12-16.webp" alt="Delivery forecaster results with a 25% scope increase: 50%, 85% and 95% confidence finish dates from 10,000 simulated runs, above a histogram of likely finish dates with the three confidence dates marked" width="720" height="450" loading="lazy" decoding="async" />
             <p class="ex-label">One line in</p>
-            <p>I gave my AI build pipeline one line:</p>
-            <p class="q">“a single-page Monte Carlo delivery forecaster for software teams: paste recent sprint velocities and the remaining backlog in story points, run 10,000 simulations in the browser, and show a histogram of likely finish dates with the 50%, 85% and 95% confidence dates, plus a what-if slider for scope change.”</p>
-            <p>The agents split it into five milestones, wrote 54 acceptance tests, and shipped it about 40 minutes later with every one passing. No person touched the app's code. Model bill: $6.74.</p>
+            <div class="sw">
+              <p class="sw-brief">AI agents built this delivery forecaster from a one-line brief.</p>
+              <details class="more">
+                <summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> about how the forecaster was built</span></summary>
+                <div>
+                  <p>I gave my AI build pipeline one line:</p>
+                  <p class="q">“a single-page Monte Carlo delivery forecaster for software teams: paste recent sprint velocities and the remaining backlog in story points, run 10,000 simulations in the browser, and show a histogram of likely finish dates with the 50%, 85% and 95% confidence dates, plus a what-if slider for scope change.”</p>
+                  <p>The agents split it into five milestones, wrote 54 acceptance tests, and shipped it about 40 minutes later with every one passing. No person touched the app's code. Model bill: $6.74.</p>
+                </div>
+              </details>
+            </div>
             <p><a href="https://single-page-monte-carlo-delivery-forecas-aaf4f9.auto-apps.com/" rel="noopener">Try the delivery forecaster <span aria-hidden="true">→</span></a></p>
           </div>
         </div>
 
         <h3 class="apps-h">Apps</h3>
         <ul class="apps">
-          <li><a class="app" href="https://prontoproto.studio/" rel="noopener">
-            <img src="/assets/apps/prontoproto-studio.webp" alt="ProntoProto Studio mid-build: a chat with a bakery owner on the left and a live preview of the bakery's new website on the right" width="720" height="450" loading="lazy" decoding="async" />
-            <div class="body"><h4>ProntoProto Studio <span class="kind">Invite only</span></h4><p>Builds and publishes a business website from a chat about the business.</p><p class="stack">React, Vite, Claude API, Supabase, Cloudflare Pages</p><p class="go">Request access</p></div>
-          </a></li>
-          <li><a class="app" href="https://roompallet.com/" rel="noopener">
-            <img src="/assets/apps/roompallet.webp" alt="Room Pallet showing a redesigned living room with numbered product markers and a price tag on the coffee table" width="720" height="450" loading="lazy" decoding="async" />
-            <div class="body"><h4>Room Pallet <span class="kind">Invite only</span></h4><p>Redesigns a room from one photo and a sentence, with real products you can buy.</p><p class="stack">TanStack Start, React, Supabase, Gemini, Cloudflare Workers</p><p class="go">Request access</p></div>
-          </a></li>
-          <li><a class="app" href="https://scriptstories.app/" rel="noopener">
-            <img src="/assets/apps/scriptstories-2026-12-16.webp" alt="ScriptStories after importing a sample meeting about a customer returns portal: the transcript on the left and generated epic, feature and story cards on the right" width="720" height="450" loading="lazy" decoding="async" />
-            <div class="body"><h4>ScriptStories <span class="kind">Invite only</span></h4><p>Turns meeting talk into Azure DevOps epics, features, stories and bugs.</p><p class="stack">React, Vite, Gemini, FFmpeg.wasm, Cloudflare Workers</p><p class="go">Request access</p></div>
-          </a></li>
-          <li><a class="app" href="https://querygenie.app/" rel="noopener">
-            <img src="/assets/apps/querygenie-2026-12-16.webp" alt="QueryGenie answering a plain-English question about overdue invoice balances by region with generated PostgreSQL" width="720" height="450" loading="lazy" decoding="async" />
-            <div class="body"><h4>QueryGenie <span class="kind">Invite only</span></h4><p>Turns plain-English questions, typed or spoken, into SQL for six database dialects.</p><p class="stack">React, Node.js, Claude API, Cloudflare Pages</p><p class="go">Request access</p></div>
-          </a></li>
-          <li><a class="app" href="https://mdashapp.com/" rel="noopener">
-            <img src="/assets/apps/mdash-2026-12-15.webp" alt="MDash after converting a sample project status document: the Markdown source on the left, with headings, lists and a table, and the rendered preview on the right" width="720" height="450" loading="lazy" decoding="async" />
-            <div class="body"><h4>MDash <span class="kind">Tool</span></h4><p>Turns DOCX, PDF, XLSX, HTML, CSV or RTF into clean Markdown, all in the browser.</p><p class="go">Open</p></div>
-          </a></li>
-          <li><a class="app" href="https://austinight.github.io/tibco-viewer/" rel="noopener">
-            <img src="/assets/apps/tibco-2026-12-15-v2.webp" alt="TIBCO .bwp Analyzer after loading a sample order-fulfillment process: stats for 8 activities and 7 transitions, and a workflow diagram from receiving the order through a stock check that branches to inserting the order or sending a backorder notice" width="720" height="450" loading="lazy" decoding="async" />
-            <div class="body"><h4>TIBCO .bwp Analyzer <span class="kind">Tool</span></h4><p>Maps the workflow in a TIBCO BusinessWorks .bwp file and exports documentation.</p><p class="go">Open</p></div>
-          </a></li>
+          <li><div class="app">
+            <a class="app-link" href="https://prontoproto.studio/" rel="noopener"><img src="/assets/apps/prontoproto-studio.webp" alt="ProntoProto Studio mid-build: a chat with a bakery owner on the left and a live preview of the bakery's new website on the right" width="720" height="450" loading="lazy" decoding="async" /><h4>ProntoProto Studio <span class="kind">Invite only</span></h4></a>
+            <div class="body sw">
+              <p class="sw-brief">Builds and publishes a website from a chat.</p>
+              <details class="more"><summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> about ProntoProto Studio</span></summary><p>Builds and publishes a business website from a chat about the business.</p><p class="stack">React, Vite, Claude API, Supabase, Cloudflare Pages</p></details>
+              <a class="go" href="https://prontoproto.studio/" rel="noopener">Request access<span class="sr-only">: ProntoProto Studio</span></a>
+            </div>
+          </div></li>
+          <li><div class="app">
+            <a class="app-link" href="https://roompallet.com/" rel="noopener"><img src="/assets/apps/roompallet.webp" alt="Room Pallet showing a redesigned living room with numbered product markers and a price tag on the coffee table" width="720" height="450" loading="lazy" decoding="async" /><h4>Room Pallet <span class="kind">Invite only</span></h4></a>
+            <div class="body sw">
+              <p class="sw-brief">Redesigns a room from one photo, with real products.</p>
+              <details class="more"><summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> about Room Pallet</span></summary><p>Redesigns a room from one photo and a sentence, with real products you can buy.</p><p class="stack">TanStack Start, React, Supabase, Gemini, Cloudflare Workers</p></details>
+              <a class="go" href="https://roompallet.com/" rel="noopener">Request access<span class="sr-only">: Room Pallet</span></a>
+            </div>
+          </div></li>
+          <li><div class="app">
+            <a class="app-link" href="https://scriptstories.app/" rel="noopener"><img src="/assets/apps/scriptstories-2026-12-16.webp" alt="ScriptStories after importing a sample meeting about a customer returns portal: the transcript on the left and generated epic, feature and story cards on the right" width="720" height="450" loading="lazy" decoding="async" /><h4>ScriptStories <span class="kind">Invite only</span></h4></a>
+            <div class="body sw">
+              <p class="sw-brief">Turns meeting talk into Azure DevOps work items.</p>
+              <details class="more"><summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> about ScriptStories</span></summary><p>Turns meeting talk into Azure DevOps epics, features, stories and bugs.</p><p class="stack">React, Vite, Gemini, FFmpeg.wasm, Cloudflare Workers</p></details>
+              <a class="go" href="https://scriptstories.app/" rel="noopener">Request access<span class="sr-only">: ScriptStories</span></a>
+            </div>
+          </div></li>
+          <li><div class="app">
+            <a class="app-link" href="https://querygenie.app/" rel="noopener"><img src="/assets/apps/querygenie-2026-12-16.webp" alt="QueryGenie answering a plain-English question about overdue invoice balances by region with generated PostgreSQL" width="720" height="450" loading="lazy" decoding="async" /><h4>QueryGenie <span class="kind">Invite only</span></h4></a>
+            <div class="body sw">
+              <p class="sw-brief">Turns plain-English questions into SQL.</p>
+              <details class="more"><summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> about QueryGenie</span></summary><p>Turns plain-English questions, typed or spoken, into SQL for six database dialects.</p><p class="stack">React, Node.js, Claude API, Cloudflare Pages</p></details>
+              <a class="go" href="https://querygenie.app/" rel="noopener">Request access<span class="sr-only">: QueryGenie</span></a>
+            </div>
+          </div></li>
+          <li><div class="app">
+            <a class="app-link" href="https://mdashapp.com/" rel="noopener"><img src="/assets/apps/mdash-2026-12-15.webp" alt="MDash after converting a sample project status document: the Markdown source on the left, with headings, lists and a table, and the rendered preview on the right" width="720" height="450" loading="lazy" decoding="async" /><h4>MDash <span class="kind">Tool</span></h4></a>
+            <div class="body sw">
+              <p class="sw-brief">Turns documents into clean Markdown, in the browser.</p>
+              <details class="more"><summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> about MDash</span></summary><p>Turns DOCX, PDF, XLSX, HTML, CSV or RTF into clean Markdown, all in the browser.</p></details>
+              <a class="go" href="https://mdashapp.com/" rel="noopener">Open<span class="sr-only">: MDash</span></a>
+            </div>
+          </div></li>
+          <li><div class="app">
+            <a class="app-link" href="https://austinight.github.io/tibco-viewer/" rel="noopener"><img src="/assets/apps/tibco-2026-12-15-v2.webp" alt="TIBCO .bwp Analyzer after loading a sample order-fulfillment process: stats for 8 activities and 7 transitions, and a workflow diagram from receiving the order through a stock check that branches to inserting the order or sending a backorder notice" width="720" height="450" loading="lazy" decoding="async" /><h4>TIBCO .bwp Analyzer <span class="kind">Tool</span></h4></a>
+            <div class="body sw">
+              <p class="sw-brief">Maps .bwp workflows and exports documentation.</p>
+              <details class="more"><summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> about TIBCO .bwp Analyzer</span></summary><p>Maps the workflow in a TIBCO BusinessWorks .bwp file and exports documentation.</p></details>
+              <a class="go" href="https://austinight.github.io/tibco-viewer/" rel="noopener">Open<span class="sr-only">: TIBCO .bwp Analyzer</span></a>
+            </div>
+          </div></li>
         </ul>
 
         <h3 class="apps-h games-h">Games</h3>
         <ul class="apps">
-          <li><a class="app" href="https://feltspin.crushinggames.com/" rel="noopener">
-            <img src="/assets/apps/feltspin.webp" alt="Felt &amp; Spin: an 8-ball pool table, racked and ready to break" width="720" height="450" loading="lazy" decoding="async" />
-            <div class="body"><h4>Felt &amp; Spin <span class="kind">Game</span></h4><p>Pool and snooker against the AI, with trick shots and a cue locker.</p><p class="go">Play</p></div>
-          </a></li>
-          <li><a class="app" href="https://words.crushinggames.com/" rel="noopener">
-            <img src="/assets/apps/wordcrush-2026-12-15.webp" alt="WordCrush level 1 in progress: an 8 by 8 board of letter tiles with a score of 86 and 16 moves left" width="720" height="450" loading="lazy" decoding="async" />
-            <div class="body"><h4>WordCrush <span class="kind">Game</span></h4><p>Timed word puzzles with obstacle levels and a two-player mode.</p><p class="go">Play</p></div>
-          </a></li>
-          <li><a class="app" href="https://mahjong.crushinggames.com/game" rel="noopener">
-            <img src="/assets/apps/mahjong.webp" alt="Mahjong Blast: Jaded Gods mid-battle: a tile board between two character portraits with health bars and abilities" width="720" height="450" loading="lazy" decoding="async" />
-            <div class="body"><h4>Mahjong Blast: Jaded Gods <span class="kind">Game</span></h4><p>Mahjong as a campaign, a skirmish against the CPU, or pass-and-play.</p><p class="go">Play</p></div>
-          </a></li>
+          <li><div class="app">
+            <a class="app-link" href="https://feltspin.crushinggames.com/" rel="noopener"><img src="/assets/apps/feltspin.webp" alt="Felt &amp; Spin: an 8-ball pool table, racked and ready to break" width="720" height="450" loading="lazy" decoding="async" /><h4>Felt &amp; Spin <span class="kind">Game</span></h4></a>
+            <div class="body sw">
+              <p class="sw-brief">Pool and snooker against the AI.</p>
+              <details class="more"><summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> about Felt & Spin</span></summary><p>Pool and snooker against the AI, with trick shots and a cue locker.</p></details>
+              <a class="go" href="https://feltspin.crushinggames.com/" rel="noopener">Play<span class="sr-only">: Felt & Spin</span></a>
+            </div>
+          </div></li>
+          <li><div class="app">
+            <a class="app-link" href="https://words.crushinggames.com/" rel="noopener"><img src="/assets/apps/wordcrush-2026-12-15.webp" alt="WordCrush level 1 in progress: an 8 by 8 board of letter tiles with a score of 86 and 16 moves left" width="720" height="450" loading="lazy" decoding="async" /><h4>WordCrush <span class="kind">Game</span></h4></a>
+            <div class="body sw">
+              <p class="sw-brief">Timed word puzzles with obstacle levels.</p>
+              <details class="more"><summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> about WordCrush</span></summary><p>Timed word puzzles with obstacle levels and a two-player mode.</p></details>
+              <a class="go" href="https://words.crushinggames.com/" rel="noopener">Play<span class="sr-only">: WordCrush</span></a>
+            </div>
+          </div></li>
+          <li><div class="app">
+            <a class="app-link" href="https://mahjong.crushinggames.com/game" rel="noopener"><img src="/assets/apps/mahjong.webp" alt="Mahjong Blast: Jaded Gods mid-battle: a tile board between two character portraits with health bars and abilities" width="720" height="450" loading="lazy" decoding="async" /><h4>Mahjong Blast: Jaded Gods <span class="kind">Game</span></h4></a>
+            <div class="body sw">
+              <p class="sw-brief">Mahjong as a campaign, skirmish or pass-and-play.</p>
+              <details class="more"><summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> about Mahjong Blast: Jaded Gods</span></summary><p>Mahjong as a campaign, a skirmish against the CPU, or pass-and-play.</p></details>
+              <a class="go" href="https://mahjong.crushinggames.com/game" rel="noopener">Play<span class="sr-only">: Mahjong Blast: Jaded Gods</span></a>
+            </div>
+          </div></li>
         </ul>
-        <p class="more">The full collection is on my <a href="https://app-carousel.jonathan-aulson.workers.dev/" rel="noopener">App Carousel</a>.</p>
+        <p class="see-more">The full collection is on my <a href="https://app-carousel.jonathan-aulson.workers.dev/" rel="noopener">App Carousel</a>.</p>
 
         <p class="human">Away from a keyboard I'm usually paddle-boarding, hiking, or helping out at my family's ranch near Waxahachie. I also spent several months volunteering in Santa Cruz, Bolivia.</p>
       </div>
@@ -706,14 +904,18 @@
                 <h3 id="bio-short-h">Short</h3>
                 <button type="button" class="btn btn-line btn-copy" data-copy="bio-short" aria-describedby="bio-short-h">Copy</button>
               </div>
-              <p id="bio-short">Jonathan Aulson is a Lead Manager at Allata in Dallas, working where AI meets business process. He moved a $1 billion billing operation off spreadsheets in six months, and he grew his delivery team from 21 to 531 story points a sprint by rebuilding how it works with AI.</p>
+              <details class="more"><summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> of the short bio</span></summary>
+                <p id="bio-short">Jonathan Aulson is a Lead Manager at Allata in Dallas, working where AI meets business process. He moved a $1 billion billing operation off spreadsheets in six months, and he grew his delivery team from 21 to 531 story points a sprint by rebuilding how it works with AI.</p>
+              </details>
             </div>
             <div class="bio-card">
               <div class="bio-top">
                 <h3 id="bio-full-h">Full</h3>
                 <button type="button" class="btn btn-line btn-copy" data-copy="bio-full" aria-describedby="bio-full-h">Copy</button>
               </div>
-              <p id="bio-full">Jonathan Aulson is a Lead Manager at Allata in Dallas, where he works where AI meets business process. He finds the manual, spreadsheet-bound work that slows an operation down, replaces it with systems people actually use, and measures what changed. His recent work includes moving a $1 billion billing operation onto Power Platform and Azure in six months, a forecasting platform that moved 600 account managers from daily to weekly forecasts, and an order-to-cash redesign built from distribution-center floors and delivery ride-alongs. He led his own delivery team from 21 to 531 story points a sprint by rebuilding how it works with AI, and wrote about it in The Bottleneck Moved. Earlier, he was Vice President of Technology Solutions at a global marketing company, with leadership roles in HR software, retail management and residential construction. He also volunteered for several months in Santa Cruz, Bolivia.</p>
+              <details class="more"><summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> of the full bio</span></summary>
+                <p id="bio-full">Jonathan Aulson is a Lead Manager at Allata in Dallas, where he works where AI meets business process. He finds the manual, spreadsheet-bound work that slows an operation down, replaces it with systems people actually use, and measures what changed. His recent work includes moving a $1 billion billing operation onto Power Platform and Azure in six months, a forecasting platform that moved 600 account managers from daily to weekly forecasts, and an order-to-cash redesign built from distribution-center floors and delivery ride-alongs. He led his own delivery team from 21 to 531 story points a sprint by rebuilding how it works with AI, and wrote about it in The Bottleneck Moved. Earlier, he was Vice President of Technology Solutions at a global marketing company, with leadership roles in HR software, retail management and residential construction. He also volunteered for several months in Santa Cruz, Bolivia.</p>
+              </details>
             </div>
           </div>
           <div class="shot-card">
@@ -738,12 +940,22 @@
         <div class="contact-grid">
           <div class="contact-card">
             <h3>Have a project?</h3>
-            <p>Power Platform and Azure builds, AI prototypes, integrations, or a project that's slipping and needs someone to own it. Tell me what your team still does by hand and what it costs you.</p>
+            <div class="sw">
+              <p class="sw-brief">Tell me what your team still does by hand and what it costs you.</p>
+              <details class="more"><summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> about projects</span></summary>
+                <p>Power Platform and Azure builds, AI prototypes, integrations, or a project that's slipping and needs someone to own it. Tell me what your team still does by hand and what it costs you.</p>
+              </details>
+            </div>
             <a class="btn btn-solid" href="mailto:jonathan@aulson.pro?subject=Project%20inquiry">Discuss a project</a>
           </div>
           <div class="contact-card">
             <h3>Building a team?</h3>
-            <p>I do my best work where it's hard and visible: the project that's behind, the sponsor who needs convincing, the process nobody has untangled. I stay with the problem, keep the people funding it invested, and build for the people who'll use it every day. If you're shaping a team around work like that, I'm always glad to compare notes.</p>
+            <div class="sw">
+              <p class="sw-brief">If you're shaping a team around hard, visible work, I'm always glad to compare notes.</p>
+              <details class="more"><summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> about building a team</span></summary>
+                <p>I do my best work where it's hard and visible: the project that's behind, the sponsor who needs convincing, the process nobody has untangled. I stay with the problem, keep the people funding it invested, and build for the people who'll use it every day. If you're shaping a team around work like that, I'm always glad to compare notes.</p>
+              </details>
+            </div>
             <a class="btn btn-line" href="mailto:jonathan@aulson.pro?subject=Comparing%20notes">Compare notes</a>
           </div>
         </div>
@@ -760,6 +972,47 @@
   </footer>
   <script>
   (function () {
+    // Read more: open every closed <details> around an element (and, for
+    // [data-expand] targets, the ones inside it). Returns true if any opened.
+    function openAround(el) {
+      var opened = false;
+      for (var n = el; n; n = n.parentElement) {
+        if (n.tagName === 'DETAILS' && !n.open) { n.open = true; opened = true; }
+      }
+      if (el.hasAttribute && el.hasAttribute('data-expand')) {
+        Array.prototype.forEach.call(el.querySelectorAll('details'), function (d) {
+          if (!d.open) { d.open = true; opened = true; }
+        });
+      }
+      return opened;
+    }
+    function openFromHash() {
+      var id = location.hash.slice(1);
+      if (!id) return;
+      try { id = decodeURIComponent(id); } catch (e) {}
+      var el = document.getElementById(id);
+      if (!el) return;
+      if (openAround(el)) el.scrollIntoView();
+    }
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+    // Clicking a link to the hash already in the URL fires no hashchange.
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (a && a.getAttribute('href') === location.hash) openFromHash();
+    });
+    // Print everything: open all Read more sections, then restore.
+    var printOpened = [];
+    window.addEventListener('beforeprint', function () {
+      Array.prototype.forEach.call(document.querySelectorAll('details'), function (d) {
+        if (!d.open) { d.open = true; printOpened.push(d); }
+      });
+    });
+    window.addEventListener('afterprint', function () {
+      printOpened.forEach(function (d) { d.open = false; });
+      printOpened = [];
+    });
+
     var status = document.getElementById('copy-status');
     function legacyCopy(text) {
       var ta = document.createElement('textarea');
@@ -800,6 +1053,7 @@
             btn.textContent = 'Copied';
             status.textContent = name + ' bio copied to the clipboard.';
           } else {
+            openAround(source);
             selectText(source);
             btn.textContent = 'Selected';
             status.textContent = 'Could not copy automatically. The ' + name.toLowerCase() + ' bio is selected; copy it with your device.';
