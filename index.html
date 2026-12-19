@@ -152,12 +152,36 @@
       .proof-list li:first-child { padding-left: 0; border-left: 0; }
     }
 
-    /* Case studies */
-    .case { display: grid; gap: 2rem; padding: clamp(2.25rem, 5vw, 3.5rem) 0; border-top: 1px solid var(--line); }
-    .case:first-of-type { border-top: 2px solid var(--ink); }
-    .case-meta { font-size: .9rem; color: var(--muted); margin: 0 0 .75rem; }
+    /* Selected work: one section toggle, then compact rows that each expand */
+    #work .sec-head { margin-bottom: 0; }
+    details.work-toggle { margin: .6rem 0 0; }
+    details.work-toggle > summary { font-size: 1.02rem; min-height: 2.75rem; }
+    details.work-toggle[open] > summary { margin-bottom: clamp(1rem, 3vw, 1.75rem); }
+    .work-lead { color: var(--muted); max-width: 40rem; font-size: 1.08rem; margin: 0 0 clamp(1.75rem, 4vw, 2.75rem); }
+    @media (min-width: 60rem) {
+      details.work-toggle > summary, .work-lead { margin-left: calc(25% + .5rem); }
+    }
+
+    /* Case rows: the summary is the row header (meta, title, brief, Read more) */
+    .cases { border-top: 2px solid var(--ink); }
+    .case { border-bottom: 1px solid var(--line); }
+    .case-row > summary { display: grid; gap: .35rem; padding: clamp(1.25rem, 3vw, 1.75rem) 0; cursor: pointer; list-style: none; }
+    .case-row > summary::-webkit-details-marker { display: none; }
+    .case-row > summary::marker { content: ""; }
+    .case-meta { display: block; font-size: .9rem; color: var(--muted); }
     .case-meta b { color: var(--accent); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: .75rem; margin-right: .5rem; }
-    .case h3 { margin-bottom: 1.5rem; max-width: 24ch; }
+    .case h3 { max-width: 46rem; transition: color .15s ease; }
+    .case-brief { display: block; color: var(--ink-2); max-width: 40rem; }
+    .case-row[open] .case-brief { display: none; }
+    .row-more { display: inline-flex; align-items: center; justify-self: start; min-height: 2rem; font: 600 .92rem/1.3 var(--sans); color: var(--accent); }
+    .row-more::after { content: ""; width: .4em; height: .4em; margin-left: .55em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-.15em) rotate(45deg); transition: transform .15s ease; }
+    .case-row[open] .row-more::after { transform: translateY(.1em) rotate(-135deg); }
+    .row-more .ml { display: none; }
+    .case-row[open] .row-more .mo { display: none; }
+    .case-row[open] .row-more .ml { display: inline; }
+    .case-row > summary:hover h3 { color: var(--accent-dark); }
+    .case-row > summary:hover .row-more { color: var(--accent-dark); text-decoration: underline; text-underline-offset: .2em; }
+    .case-body { display: grid; gap: 2rem; padding: .25rem 0 clamp(2rem, 4vw, 2.75rem); }
     .cap { display: grid; gap: 1.25rem; }
     .cap h4 { margin: 0 0 .3rem; font: 600 .75rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
     .cap p { margin: 0; color: var(--ink-2); }
@@ -168,24 +192,27 @@
     .results b .arr { color: var(--accent); font-weight: 400; }
     .results li > span { display: block; font-size: .93rem; line-height: 1.45; color: var(--muted); }
     .results-h { font: 600 .75rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 .5rem; }
+    .together-h { margin: 0 0 .75rem; font: 600 .75rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
     @media (min-width: 60rem) {
-      .case { grid-template-columns: repeat(12, 1fr); column-gap: 2rem; }
-      .case-text { grid-column: 1 / span 6; }
-      .case-results { grid-column: 8 / span 5; padding-top: .35rem; }
+      .case-row > summary { grid-template-columns: repeat(12, 1fr); column-gap: 2rem; row-gap: .35rem; }
+      .case-row > summary > * { grid-column: 4 / span 9; }
+      .case-row > summary > .case-meta { grid-column: 1 / span 3; grid-row: 1 / span 3; padding-top: .45rem; }
+      .case-body { grid-template-columns: repeat(12, 1fr); column-gap: 2rem; row-gap: 2.25rem; }
+      .case-body > * { grid-column: 4 / span 9; }
+      .cap { grid-template-columns: 1fr 1fr; gap: 2rem; }
     }
 
-    .roi + .case { margin-top: clamp(1.5rem, 4vw, 2.5rem); border-top: 2px solid var(--ink); }
-
-    /* Combined ROI */
-    .roi { margin-top: clamp(1rem, 3vw, 2rem); background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: clamp(1.5rem, 4vw, 2.5rem); display: grid; gap: 1.75rem; }
-    .roi h3 { font-size: clamp(1.4rem, 2.6vw, 1.85rem); margin-bottom: .75rem; }
-    .roi p { color: var(--ink-2); margin: 0; max-width: 34rem; }
+    /* Combined ROI, inside Case 02 */
+    .roi { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: clamp(1.5rem, 4vw, 2.5rem); display: grid; gap: 1.75rem; }
+    .roi .label { margin-bottom: .75rem; }
+    .roi-title { font: 600 clamp(1.4rem, 2.6vw, 1.85rem)/1.12 var(--serif); letter-spacing: -.015em; color: var(--ink); margin: 0 0 .75rem; text-wrap: balance; }
+    .roi p { color: var(--ink-2); margin: 0; max-width: 40rem; }
     .roi dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1.5rem; }
     .roi dt { font-size: .86rem; color: var(--muted); line-height: 1.35; margin-bottom: .3rem; }
     .roi dd { margin: 0; font: 600 clamp(1.45rem, 2.8vw, 1.9rem)/1.1 var(--serif); letter-spacing: -.01em; font-variant-numeric: lining-nums; }
     .roi .est { display: inline-block; font: 600 .68rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: .3rem .45rem; margin-left: .35rem; vertical-align: .15em; }
     .roi .fine { font-size: .86rem; color: var(--muted); margin-top: 1rem; }
-    @media (min-width: 60rem) { .roi { grid-template-columns: 5fr 6fr; gap: 3rem; align-items: start; } .roi dl { grid-template-columns: repeat(2, 1fr); } }
+    .roi dl { max-width: 34rem; }
 
     /* Leadership */
     .principles { display: grid; gap: 0; border-top: 2px solid var(--ink); list-style: none; margin: 0; padding: 0; }
@@ -340,12 +367,6 @@
     .hero details.more .hero-proof { margin-bottom: .5rem; }
     .sec-head .sw-brief { margin: 0; }
     .sec-head details.more p.intro { margin-top: 0; }
-    .case .sw-brief { color: var(--ink-2); margin: 0; max-width: 34rem; }
-    .case details.more .cap { margin-top: .25rem; }
-    .roi .roi-head { grid-template-columns: 1fr; }
-    .roi-head dt { font-size: .86rem; color: var(--muted); margin-bottom: .3rem; }
-    .roi-head dd { margin: 0; font: 600 clamp(1.9rem, 3.6vw, 2.5rem)/1.1 var(--serif); letter-spacing: -.01em; font-variant-numeric: lining-nums; }
-    .roi details.more > div > p:first-child { margin-bottom: 1.5rem; }
     .principles-sw details.more > div > p.intro-2 { color: var(--muted); font-size: 1.08rem; margin: 0 0 1.25rem; }
     .principles-sw > details.more { margin-top: .75rem; }
     .principles-brief p { font-size: .98rem; }
@@ -364,11 +385,11 @@
     .bio-card details.more { margin: 0; }
 
     @media print {
-      .top, .skip, details.more > summary, .btn-copy { display: none !important; }
+      .top, .skip, details.more > summary, .row-more, .btn-copy { display: none !important; }
       .after { background: none; }
     }
     @media print {
-      details.more::details-content { content-visibility: visible; display: block; }
+      details.more::details-content, details.case-row::details-content { content-visibility: visible; display: block; }
     }
   </style>
 </head>
@@ -444,138 +465,135 @@
         <div class="sec-head">
           <p class="label">Selected work</p>
           <div class="head-body">
-            <h2 id="work-h">Three projects that started with the people doing the work</h2>
-            <div class="sw">
-              <p class="intro sw-brief">Two platforms for a $1B-revenue parking &amp; hospitality operator, and an order-to-cash redesign for a retail distributor.</p>
-              <details class="more">
-                <summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> about these projects</span></summary>
-                <p class="intro">The first two were for a $1B-revenue parking &amp; hospitality operator. Each started with people doing by hand what a system should do, and each ended with numbers the client could check. The third was an order-to-cash redesign for a retail distributor, and it started on the warehouse floor and the delivery route.</p>
-              </details>
-            </div>
+            <h2 id="work-h">Selected project highlights since 2024</h2>
+            <p class="intro">Two platforms for a $1B-revenue parking &amp; hospitality operator, and an order-to-cash redesign for a retail distributor.</p>
           </div>
         </div>
 
-        <article class="case" aria-labelledby="billing-h">
-          <div class="case-text">
-            <p class="case-meta"><b>Case 01</b>Billing modernization</p>
-            <h3 id="billing-h">A $1B billing operation, off Excel in six months</h3>
-            <div class="sw">
-            <p class="sw-brief">I led the move to Microsoft Power Platform and Azure.</p>
-            <details class="more">
-            <summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> about Case 01</span></summary>
-            <div class="cap">
-              <div>
-                <h4>The problem</h4>
-                <p>Billing for roughly a billion dollars of annual revenue ran on a precarious web of Excel files. It took 7 full-time staff and 8 part-time approvers to keep it moving, and nobody had one answer to what a contract said.</p>
-              </div>
-              <div>
-                <h4>What I did</h4>
-                <p>I led the move to a cloud-based system on Microsoft Power Platform and Azure, delivered in six months. Contracts and financial data now live in one source of truth, and billing held its 7-day cycle while two acquired companies were folded in.</p>
-              </div>
-            </div>
-            </details>
-            </div>
-          </div>
-          <div class="case-results">
-            <p class="results-h">Measured results</p>
-            <ul class="results">
-              <li><b>7 <span class="arr" aria-hidden="true">→</span><span class="sr-only">down to</span> 2</b><span>full-time staff needed to run billing</span></li>
-              <li><b>8 <span class="arr" aria-hidden="true">→</span><span class="sr-only">down to</span> 1</b><span>part-time approvers</span></li>
-              <li><b>~$480K</b><span>saved every year in staffing</span></li>
-              <li><b>&gt;85%</b><span>less time to onboard a new customer</span></li>
-              <li><b>10% <span class="arr" aria-hidden="true">→</span><span class="sr-only">down to</span> 5%</b><span>billing error rate</span></li>
-              <li><b>2 hrs <span class="arr" aria-hidden="true">→</span><span class="sr-only">down to</span> 3 min</b><span>turnaround on field revenue data for automated invoicing</span></li>
-            </ul>
-          </div>
-        </article>
+        <details class="more work-toggle">
+          <summary><span class="mo">Show the 3 projects</span><span class="ml">Hide projects</span></summary>
+          <div class="work-body">
+            <p class="work-lead">The first two were for a $1B-revenue parking &amp; hospitality operator. Each started with people doing by hand what a system should do, and each ended with numbers the client could check. The third was an order-to-cash redesign for a retail distributor, and it started on the warehouse floor and the delivery route.</p>
 
-        <article class="case" aria-labelledby="forecast-h">
-          <div class="case-text">
-            <p class="case-meta"><b>Case 02</b>Forecasting platform</p>
-            <h3 id="forecast-h">600 account managers, forecasting weekly instead of daily</h3>
-            <div class="sw">
-            <p class="sw-brief">I led the build of a forecasting platform for the same operator.</p>
-            <details class="more">
-            <summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> about Case 02</span></summary>
-            <div class="cap">
-              <div>
-                <h4>The problem</h4>
-                <p>Forecasting took half an hour of every account manager's day. Behind it sat hand-refreshed Excel macros, a manual annual roll-forward that ate about two weeks, and hands-on training for every new hire.</p>
-              </div>
-              <div>
-                <h4>What I did</h4>
-                <p>I led the build of a forecasting platform for the same operator. We migrated ETL-first, so the Power BI reports people already relied on kept working. None of them had to be rebuilt, and nobody's reporting went dark during the switch.</p>
-              </div>
-            </div>
-            </details>
-            </div>
-          </div>
-          <div class="case-results">
-            <p class="results-h">Measured results</p>
-            <ul class="results">
-              <li class="wide"><b>Daily <span class="arr" aria-hidden="true">→</span><span class="sr-only">to</span> weekly</b><span>forecasting for 600 account managers: 30 minutes a day became 30 to 60 minutes a week</span></li>
-              <li><b>~2 weeks</b><span>of manual annual roll-forward work, eliminated</span></li>
-              <li><b>2–3 hrs</b><span>a week of analyst macro upkeep, now automated</span></li>
-              <li class="wide"><b>3 hrs <span class="arr" aria-hidden="true">→</span><span class="sr-only">down to</span> 1 hr</b><span>to train a new account manager, now self-serve</span></li>
-            </ul>
-          </div>
-        </article>
+            <div class="cases">
+              <article class="case" aria-labelledby="billing-h">
+                <details class="case-row">
+                  <summary>
+                    <span class="case-meta"><b>Case 01</b>Billing modernization</span>
+                    <h3 id="billing-h">A $1B billing operation, off Excel in six months</h3>
+                    <span class="case-brief">I led the move to Microsoft Power Platform and Azure.</span>
+                    <span class="row-more"><span class="mo">Read more</span><span class="ml">Show less</span></span>
+                  </summary>
+                  <div class="case-body">
+                    <div class="cap">
+                      <div>
+                        <h4>The problem</h4>
+                        <p>Billing for roughly a billion dollars of annual revenue ran on a precarious web of Excel files. It took 7 full-time staff and 8 part-time approvers to keep it moving, and nobody had one answer to what a contract said.</p>
+                      </div>
+                      <div>
+                        <h4>What I did</h4>
+                        <p>I led the move to a cloud-based system on Microsoft Power Platform and Azure, delivered in six months. Contracts and financial data now live in one source of truth, and billing held its 7-day cycle while two acquired companies were folded in.</p>
+                      </div>
+                    </div>
+                    <div class="case-results">
+                      <p class="results-h">Measured results</p>
+                      <ul class="results">
+                        <li><b>7 <span class="arr" aria-hidden="true">→</span><span class="sr-only">down to</span> 2</b><span>full-time staff needed to run billing</span></li>
+                        <li><b>8 <span class="arr" aria-hidden="true">→</span><span class="sr-only">down to</span> 1</b><span>part-time approvers</span></li>
+                        <li><b>~$480K</b><span>saved every year in staffing</span></li>
+                        <li><b>&gt;85%</b><span>less time to onboard a new customer</span></li>
+                        <li><b>10% <span class="arr" aria-hidden="true">→</span><span class="sr-only">down to</span> 5%</b><span>billing error rate</span></li>
+                        <li><b>2 hrs <span class="arr" aria-hidden="true">→</span><span class="sr-only">down to</span> 3 min</b><span>turnaround on field revenue data for automated invoicing</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                </details>
+              </article>
 
-        <div class="roi" id="roi" data-expand>
-          <div>
-            <p class="label">The combined return</p>
-            <h3>What the two platforms are worth together</h3>
-          </div>
-          <div class="sw">
-            <dl class="sw-brief roi-head">
-              <div><dt>Three-year ROI <span class="est">Est.</span></dt><dd>293%–331%</dd></div>
-            </dl>
-            <details class="more">
-              <summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> about how the return was estimated</span></summary>
-              <div>
-                <p>A combined ROI analysis looked at both platforms side by side. The staffing and time reductions above were measured directly. The dollar figures below are estimates: they apply market salary rates and industry assumptions to those measurements, so I show them as ranges.</p>
-                <dl>
-                  <div><dt>Platform investment</dt><dd>~$4.15M</dd></div>
-                  <div><dt>Annual savings <span class="est">Est.</span></dt><dd>$5.4M–$6.0M</dd></div>
-                  <div><dt>Payback period <span class="est">Est.</span></dt><dd>8.4–9.2 months</dd></div>
-                  <div><dt>Three-year ROI <span class="est">Est.</span></dt><dd>293%–331%</dd></div>
-                </dl>
-                <p class="fine">The largest single driver is account manager time recovered from daily forecasting.</p>
-              </div>
-            </details>
-          </div>
-        </div>
+              <article class="case" aria-labelledby="forecast-h">
+                <details class="case-row">
+                  <summary>
+                    <span class="case-meta"><b>Case 02</b>Forecasting platform</span>
+                    <h3 id="forecast-h">600 account managers, forecasting weekly instead of daily</h3>
+                    <span class="case-brief">I led the build of a forecasting platform for the same operator.</span>
+                    <span class="row-more"><span class="mo">Read more</span><span class="ml">Show less</span></span>
+                  </summary>
+                  <div class="case-body">
+                    <div class="cap">
+                      <div>
+                        <h4>The problem</h4>
+                        <p>Forecasting took half an hour of every account manager's day. Behind it sat hand-refreshed Excel macros, a manual annual roll-forward that ate about two weeks, and hands-on training for every new hire.</p>
+                      </div>
+                      <div>
+                        <h4>What I did</h4>
+                        <p>I led the build of a forecasting platform for the same operator. We migrated ETL-first, so the Power BI reports people already relied on kept working. None of them had to be rebuilt, and nobody's reporting went dark during the switch.</p>
+                      </div>
+                    </div>
+                    <div class="case-results">
+                      <p class="results-h">Measured results</p>
+                      <ul class="results">
+                        <li class="wide"><b>Daily <span class="arr" aria-hidden="true">→</span><span class="sr-only">to</span> weekly</b><span>forecasting for 600 account managers: 30 minutes a day became 30 to 60 minutes a week</span></li>
+                        <li><b>~2 weeks</b><span>of manual annual roll-forward work, eliminated</span></li>
+                        <li><b>2–3 hrs</b><span>a week of analyst macro upkeep, now automated</span></li>
+                        <li class="wide"><b>3 hrs <span class="arr" aria-hidden="true">→</span><span class="sr-only">down to</span> 1 hr</b><span>to train a new account manager, now self-serve</span></li>
+                      </ul>
+                    </div>
+                    <div class="together">
+                      <h4 class="together-h">Together with Case 01</h4>
+                      <div class="roi" id="roi" data-expand>
+                        <div>
+                          <p class="label">The combined return</p>
+                          <h5 class="roi-title">What the two platforms are worth together</h5>
+                          <p>A combined ROI analysis looked at both platforms side by side. The staffing and time reductions above were measured directly. The dollar figures below are estimates: they apply market salary rates and industry assumptions to those measurements, so I show them as ranges.</p>
+                        </div>
+                        <div>
+                          <dl>
+                            <div><dt>Platform investment</dt><dd>~$4.15M</dd></div>
+                            <div><dt>Annual savings <span class="est">Est.</span></dt><dd>$5.4M–$6.0M</dd></div>
+                            <div><dt>Payback period <span class="est">Est.</span></dt><dd>8.4–9.2 months</dd></div>
+                            <div><dt>Three-year ROI <span class="est">Est.</span></dt><dd>293%–331%</dd></div>
+                          </dl>
+                          <p class="fine">The largest single driver is account manager time recovered from daily forecasting.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+              </article>
 
-        <article class="case" aria-labelledby="o2c-h">
-          <div class="case-text">
-            <p class="case-meta"><b>Case 03</b>Process redesign</p>
-            <h3 id="o2c-h">Order-to-cash, redesigned from the delivery route up</h3>
-            <div class="sw">
-            <p class="sw-brief">I was on the Allata team that redesigned a retail distributor's order-to-cash process.</p>
-            <details class="more">
-            <summary><span class="mo">Read more</span><span class="ml">Show less</span><span class="sr-only"> about Case 03</span></summary>
-            <div class="cap">
-              <div>
-                <h4>The problem</h4>
-                <p>A private-equity-backed retail distributor, about 1,000 people and seven distribution centers delivering direct to more than 50,000 convenience, grocery and travel outlets across North America, had grown through a run of acquisitions and inherited several ERP systems along the way. Its order-to-cash process had grown the same way.</p>
-              </div>
-              <div>
-                <h4>What we did</h4>
-                <p>At Allata, I was on the team that redesigned it from the ground up, starting with the people doing the work. We visited its distribution centers in Utah and Virginia Beach, rode shotgun on delivery routes, and signed up as gig drivers on the mobile app it uses for flex delivery capacity, so we could see the process from every seat. Those interviews and ride-alongs drove the new design.</p>
-              </div>
-            </div>
-            </details>
+              <article class="case" aria-labelledby="o2c-h">
+                <details class="case-row">
+                  <summary>
+                    <span class="case-meta"><b>Case 03</b>Process redesign</span>
+                    <h3 id="o2c-h">Order-to-cash, redesigned from the delivery route up</h3>
+                    <span class="case-brief">I was on the Allata team that redesigned a retail distributor's order-to-cash process.</span>
+                    <span class="row-more"><span class="mo">Read more</span><span class="ml">Show less</span></span>
+                  </summary>
+                  <div class="case-body">
+                    <div class="cap">
+                      <div>
+                        <h4>The problem</h4>
+                        <p>A private-equity-backed retail distributor, about 1,000 people and seven distribution centers delivering direct to more than 50,000 convenience, grocery and travel outlets across North America, had grown through a run of acquisitions and inherited several ERP systems along the way. Its order-to-cash process had grown the same way.</p>
+                      </div>
+                      <div>
+                        <h4>What we did</h4>
+                        <p>At Allata, I was on the team that redesigned it from the ground up, starting with the people doing the work. We visited its distribution centers in Utah and Virginia Beach, rode shotgun on delivery routes, and signed up as gig drivers on the mobile app it uses for flex delivery capacity, so we could see the process from every seat. Those interviews and ride-alongs drove the new design.</p>
+                      </div>
+                    </div>
+                    <div class="case-results">
+                      <p class="results-h">How we got the facts</p>
+                      <ul class="results facts">
+                        <li class="wide"><b>2 distribution centers</b><span>Utah and Virginia Beach</span></li>
+                        <li class="wide"><b>Ride-alongs</b><span>on live delivery routes</span></li>
+                        <li class="wide"><b>Gig-driver app</b><span>worked from the inside</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                </details>
+              </article>
             </div>
           </div>
-          <div class="case-results">
-            <p class="results-h">How we got the facts</p>
-            <ul class="results facts">
-              <li class="wide"><b>2 distribution centers</b><span>Utah and Virginia Beach</span></li>
-              <li class="wide"><b>Ride-alongs</b><span>on live delivery routes</span></li>
-              <li class="wide"><b>Gig-driver app</b><span>worked from the inside</span></li>
-            </ul>
-          </div>
-        </article>
+        </details>
       </div>
     </section>
 
